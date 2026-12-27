@@ -1,13 +1,13 @@
 # Sidefind Catalog
 
-All **122 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
+All **123 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
 
 GitHub stars and release metadata last synced: **2026-12-23**.
 
 ## Jump to a section
 
 - [Streaming clients](#streaming-clients) (66)
-- [Personal library](#personal-library) (25)
+- [Personal library](#personal-library) (26)
 - [Self-hosted](#self-hosted) (20)
 - [BitChord Forks](#bitchord-forks) (11)
 
@@ -111,6 +111,7 @@ GitHub stars and release metadata last synced: **2026-12-23**.
 | [amp](https://sidefind-music.vercel.app/?app=amp) | 2 | iOS | Local files, Internet radio | [GPL-3.0](https://github.com/SRJW/amp/blob/without-animated-art/LICENSE) | 2026-12-22 (`v1.1.422`) | [Repo](https://github.com/SRJW/amp) |
 | [Wave Player](https://sidefind-music.vercel.app/?app=wave-player) | 1 | Windows, macOS, Linux | Local files | [MIT](https://github.com/iqhater/wave-player/blob/main/LICENSE) | 2026-11-05 (`v0.1.0-alpha.18`) | [Repo](https://github.com/iqhater/wave-player) |
 | [Amberol](https://sidefind-music.vercel.app/?app=amberol) | — | Linux | Local files | [GPL-3.0-or-later](https://gitlab.gnome.org/World/amberol/-/blob/main/LICENSES/GPL-3.0-or-later.txt) | 2026-04-05 | [Site](https://apps.gnome.org/Amberol/) · [Source](https://gitlab.gnome.org/World/amberol) |
+| [VEXON MUSIC](https://sidefind-music.vercel.app/?app=vexon-music) | — | Android | Local files | [Apache-2.0](https://github.com/saha-likhon/VEXON-MUSIC/blob/main/LICENSE) | 2026-12-24 | [Repo](https://github.com/saha-likhon/VEXON-MUSIC) · [Site](https://vexonmusic.asf.run/) |
 
 ## Self-hosted
 

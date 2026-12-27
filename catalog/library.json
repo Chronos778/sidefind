@@ -823,5 +823,34 @@
       "Song ratings",
       "Playlist import & export"
     ]
+  },
+  {
+    "id": "vexon-music",
+    "name": "VEXON MUSIC",
+    "summary": "Play music stored on your Android phone offline, with playlists and local-library browsing.",
+    "categories": [
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "No account needed.",
+    "offline": "Designed for offline playback of local files.",
+    "maintenance": "Android 8.0 or later. APK releases on GitHub.",
+    "url": "https://github.com/saha-likhon/VEXON-MUSIC",
+    "website": "https://vexonmusic.asf.run/",
+    "checked": "2026-12-27",
+    "released": "2026-12-24",
+    "added": "2026-12-27",
+    "image": "/media/vexon-music.webp",
+    "screenshotSource": "https://github.com/saha-likhon/VEXON-MUSIC/blob/v3.0.4/assets/lock-screen-player.png",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://github.com/saha-likhon/VEXON-MUSIC/blob/main/LICENSE"
+    }
   }
 ]
