@@ -6,7 +6,7 @@
 
 **Find an open-source music player for the way you listen.**
 
-[Browse the directory](https://sidefind-music.vercel.app/#directory) · [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) · [Full catalog (120 apps)](CATALOG.md) · [Suggest an app](https://sidefind-music.vercel.app/)
+[Browse the directory](https://sidefind-music.vercel.app/#directory) · [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) · [Full catalog (128 apps)](CATALOG.md) · [Suggest an app](https://sidefind-music.vercel.app/)
 
 </div>
 
@@ -29,11 +29,11 @@
 
 ## Full catalog
 
-Browse all **120 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
+Browse all **128 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
 
-- **Streaming clients:** 66 apps (`catalog/streaming.json`)
-- **Personal library:** 25 apps (`catalog/library.json`)
-- **Self-hosted:** 18 apps (`catalog/selfhosted.json`)
+- **Streaming clients:** 70 apps (`catalog/streaming.json`)
+- **Personal library:** 27 apps (`catalog/library.json`)
+- **Self-hosted:** 20 apps (`catalog/selfhosted.json`)
 - **BitChord Forks:** 11 apps (`catalog/bitchord-forks.json`)
 
 ## Run locally

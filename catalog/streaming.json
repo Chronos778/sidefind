@@ -2187,5 +2187,148 @@
       ]
     },
     "sourceUrl": "https://github.com/Spotifry/spotifry-desktop"
+  },
+  {
+    "id": "beta-player",
+    "name": "Beta Player",
+    "summary": "Browse your Bandcamp collection, cache albums and use your Android phone as a standalone player or a desktop remote.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Bandcamp"
+    ],
+    "price": "Free",
+    "account": "Sign in with your Bandcamp fan account to access your collection.",
+    "offline": "Cache albums and tracks on desktop or Android for offline playback.",
+    "maintenance": "Windows and Android are the primary platforms. Linux and macOS builds are experimental.",
+    "url": "https://github.com/eremef/bandcamp-player",
+    "website": "https://eremef.xyz/beta-player",
+    "checked": "2026-12-27",
+    "added": "2026-12-27",
+    "released": "2026-12-14",
+    "image": "/media/beta-player.webp",
+    "screenshotSource": "https://github.com/user-attachments/assets/b4d81bdb-f105-40d4-be8e-866e92477e50",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/eremef/bandcamp-player/blob/v1.8.53/LICENSE.txt"
+    },
+    "features": [
+      "Playlist import & export"
+    ]
+  },
+  {
+    "id": "mixmusic",
+    "name": "MixMusic",
+    "summary": "Queue songs from YouTube Music, Spotify and your own library together, with synced lyrics and a choice of layouts.",
+    "categories": [
+      "Streaming clients",
+      "Personal library",
+      "Self-hosted",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "YouTube Music",
+      "Spotify",
+      "Local files",
+      "Navidrome",
+      "Subsonic",
+      "Jellyfin",
+      "Internet radio",
+      "Podcasts"
+    ],
+    "price": "Free",
+    "account": "YouTube Music works without sign-in. Spotify tracks use YouTube Music matches by default. Direct Spotify audio in the app requires Premium on Windows or macOS.",
+    "offline": "Play local files, downloads and cached tracks offline.",
+    "maintenance": "Desktop and mobile releases are available. Windows builds use GPL-3.0.",
+    "url": "https://github.com/fzn0x/mixmusic",
+    "website": "https://mixmusic.functionx.dev/",
+    "checked": "2026-12-27",
+    "added": "2026-12-27",
+    "released": "2026-12-26",
+    "image": "/media/mixmusic.webp",
+    "screenshotSource": "https://github.com/fzn0x/mixmusic/blob/v0.5.16/docs/shots/now-playing.webp",
+    "license": {
+      "name": "MIT OR GPL-3.0",
+      "url": "https://github.com/fzn0x/mixmusic/blob/v0.5.16/README.md#license"
+    },
+    "features": [
+      "Custom layouts",
+      "Playlist import & export",
+      "Skins"
+    ],
+    "costNote": "Premium for direct Spotify playback"
+  },
+  {
+    "id": "flow",
+    "name": "Flow",
+    "summary": "Switch between YouTube videos and a dedicated music player with a queue, synced lyrics and on-device recommendations.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube",
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "No Google account required.",
+    "offline": "Streaming music requires an internet connection.",
+    "maintenance": "Standard and FOSS Android builds are available.",
+    "url": "https://github.com/Flow-Tube/Flow",
+    "website": "https://flow-tube.org/",
+    "checked": "2026-12-27",
+    "added": "2026-12-27",
+    "released": "2026-11-16",
+    "image": "/media/flow.webp",
+    "screenshotSource": "https://github.com/Flow-Tube/Flow/blob/v3.0.5/Assets/MusicPlayer.jpeg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/Flow-Tube/Flow/blob/v3.0.5/License"
+    }
+  },
+  {
+    "id": "echo-music",
+    "name": "Echo Music",
+    "summary": "Stream YouTube Music on Android, import Spotify playlists and follow synced lyrics while listening.",
+    "categories": [
+      "Streaming clients"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music"
+    ],
+    "price": "Free",
+    "account": "Connect your Google account for your YouTube Music library.",
+    "offline": "Download tracks, albums and playlists for offline playback.",
+    "maintenance": "Install Android updates manually from the website or GitHub releases.",
+    "url": "https://github.com/EchoMusicApp/Echo-Music",
+    "website": "https://echomusic.fun/",
+    "checked": "2026-12-27",
+    "added": "2026-12-27",
+    "released": "2026-12-24",
+    "image": "/media/echo-music.webp",
+    "screenshotSource": "https://github.com/EchoMusicApp/Echo-Music/blob/v1.4.13/Screenshots/Material%20you%20music%20page.png",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/EchoMusicApp/Echo-Music/blob/v1.4.13/LICENSE"
+    }
   }
 ]

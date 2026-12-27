@@ -852,5 +852,47 @@
       "name": "Apache-2.0",
       "url": "https://github.com/saha-likhon/VEXON-MUSIC/blob/main/LICENSE"
     }
+  },
+  {
+    "id": "audion",
+    "name": "Audion",
+    "summary": "Play your own files through a Rust audio engine, install custom skins and stream from your own Audion server or plugins.",
+    "categories": [
+      "Personal library",
+      "Self-hosted",
+      "Multi-source"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "sources": [
+      "Local files",
+      "Plugins",
+      "Audion server"
+    ],
+    "price": "Free",
+    "account": "No account needed for local music. Hosted sync has a limited free tier and an optional Pro plan.",
+    "offline": "Play local files and read cached lyrics offline.",
+    "maintenance": "Desktop and Android builds are available. The iOS app requires sideloading.",
+    "url": "https://github.com/dupitydumb/Audion",
+    "website": "https://audionplayer.com/",
+    "checked": "2026-12-27",
+    "added": "2026-12-27",
+    "released": "2026-12-26",
+    "image": "/media/audion.webp",
+    "screenshotSource": "https://github.com/dupitydumb/Audion/blob/v1.6.5-6/promotional/Main_Desktop.png",
+    "license": {
+      "name": "GPL-3.0-or-later",
+      "url": "https://github.com/dupitydumb/Audion/blob/v1.6.5-6/LICENSE"
+    },
+    "features": [
+      "Skins",
+      "Written in Rust"
+    ],
+    "costNote": "Optional Pro plan for unlimited cloud sync"
   }
 ]
