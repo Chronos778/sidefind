@@ -32,3 +32,19 @@ test("platform and source constraints still apply alongside feature tags", () =>
   assert(!compatible(app, "Linux", "Local files", []));
   assert(compatible(app, "Linux", "JioSaavn", []));
 });
+
+test("per-source platform support is respected for server backends", () => {
+  const luma = apps.find(app => app.id === "luma-music");
+  assert.ok(luma);
+  assert(compatible(luma, "iOS", "Subsonic", []));
+  assert(compatible(luma, "iOS", "OpenSubsonic", []));
+
+  const blednify = apps.find(app => app.id === "blednify");
+  assert.ok(blednify);
+  assert(!compatible(blednify, "Web", "Local files", []));
+  assert(compatible(blednify, "Android", "Local files", []));
+  for (const platform of ["Web", "Android"]) {
+    assert(compatible(blednify, platform, "OpenSubsonic", []));
+    assert(compatible(blednify, platform, "Jellyfin", []));
+  }
+});

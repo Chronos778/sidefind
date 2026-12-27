@@ -618,5 +618,45 @@
       "name": "Cassette",
       "url": "https://github.com/CassetteLab/cassette"
     }
+  },
+  {
+    "id": "blednify",
+    "name": "Blednify",
+    "summary": "Stream your own music folder from a small Docker server, or connect to Navidrome or Jellyfin, with synced lyrics and Android Auto.",
+    "categories": [
+      "Self-hosted",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android",
+      "Web"
+    ],
+    "sources": [
+      "Local files",
+      "Navidrome",
+      "Subsonic",
+      "OpenSubsonic",
+      "Jellyfin"
+    ],
+    "price": "Free",
+    "account": "Play local files on Android without an account. Use a token for Blednify or your server login for other services.",
+    "offline": "Download albums, playlists and liked songs on Android. The web app only streams.",
+    "maintenance": "v0.2.2 released December 24, 2026.",
+    "url": "https://github.com/vetos5/blednify",
+    "checked": "2026-12-27",
+    "added": "2026-12-27",
+    "released": "2026-12-24",
+    "image": "/media/blednify.webp",
+    "screenshotSource": "https://github.com/vetos5/blednify/blob/main/docs/press/player.png",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/vetos5/blednify/blob/main/LICENSE"
+    },
+    "website": "https://vetos5.github.io/blednify/",
+    "sourcePlatforms": {
+      "Local files": [
+        "Android"
+      ]
+    }
   }
 ]
