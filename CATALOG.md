@@ -1,12 +1,12 @@
 # Sidefind Catalog
 
-All **127 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
+All **128 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
 
 GitHub stars and release metadata last synced: **2026-12-27**.
 
 ## Jump to a section
 
-- [Streaming clients](#streaming-clients) (70)
+- [Streaming clients](#streaming-clients) (71)
 - [Personal library](#personal-library) (26)
 - [Self-hosted](#self-hosted) (20)
 - [BitChord Forks](#bitchord-forks) (11)
@@ -85,6 +85,7 @@ GitHub stars and release metadata last synced: **2026-12-27**.
 | [Tarane](https://sidefind-music.vercel.app/?app=tarane) | 6 | Android | YouTube Music | [GPL-3.0](https://github.com/manish0467/tarane/blob/main/LICENSE) | 2026-12-23 (`v1.3.0`) | [Repo](https://github.com/manish0467/tarane) · [Site](https://tarane.gettarane.workers.dev/) |
 | [VMusic](https://sidefind-music.vercel.app/?app=vmusic) *(fork of ViMusic)* | 4 | Android | YouTube Music, Internet radio, Local files | [GPL-3.0](https://github.com/yashrajrocxx/VMusic/blob/main/LICENSE) | 2026-11-17 (`v1.2.2`) | [Repo](https://github.com/yashrajrocxx/VMusic) |
 | [Cloudberry](https://sidefind-music.vercel.app/?app=cloudberry) | 2 | Linux, Windows, macOS | YouTube Music | [GPL-3.0-or-later](https://github.com/nishiki001/cloudberry/blob/main/LICENSE) | 2026-10-20 (`v0.1.1`) | [Repo](https://github.com/nishiki001/cloudberry) |
+| [SuvMusic](https://sidefind-music.vercel.app/?app=suvmusic) | — | Android | YouTube Music, HQ Audio, Local files | [GPL-3.0](https://github.com/suvojeet-sengupta/SuvMusic/blob/v3.0.0.0/LICENSE) | 2026-12-24 | [Repo](https://github.com/suvojeet-sengupta/SuvMusic) · [Site](https://suvojeet-sengupta.github.io/SuvMusic-Website/) |
 
 ## Personal library
 
