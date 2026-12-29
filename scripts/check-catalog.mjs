@@ -58,6 +58,17 @@ for (const file of files) {
       assert.equal(new Set(app.features).size, app.features.length, app.id);
       for (const feature of app.features) assert(features.has(feature), `${app.id}: unknown feature ${feature}`);
     }
+    for (const [field, values] of [["featurePlatforms", app.features], ["sourcePlatforms", app.sources]]) {
+      const restrictions = app[field];
+      if (restrictions === undefined) continue;
+      assert(restrictions && typeof restrictions === "object" && !Array.isArray(restrictions), app.id + "." + field);
+      for (const [key, devices] of Object.entries(restrictions)) {
+        const label = `${app.id}.${field}.${key}`;
+        assert(values?.includes(key), label);
+        assert(Array.isArray(devices) && devices.length && new Set(devices).size === devices.length, label);
+        for (const device of devices) assert(app.platforms.includes(device), `${label}: ${device}`);
+      }
+    }
     checkUrl(app.url, `${app.id}.url`);
     checkText(app.license?.name, `${app.id}.license.name`);
     assert(app.license.name.split(" OR ").every(license => acceptedLicenses.has(license)), `${app.id}: review license ${app.license.name}`);

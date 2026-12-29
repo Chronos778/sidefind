@@ -38,18 +38,29 @@
     "offline": "Plays local files and embedded lyrics offline; online providers and community extensions fetch missing lyrics and metadata.",
     "maintenance": "Mobile v5.5.1 released December 2026.",
     "url": "https://github.com/mornyeapp/Mornye",
-    "checked": "2026-12-18",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/mornye.webp",
     "screenshotSource": "https://mornye.com/",
     "license": {
       "name": "LGPL-3.0-only",
       "url": "https://github.com/mornyeapp/Mornye/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Playlist import & export",
+      "Written in Rust"
+    ]
   },
   {
     "id": "vlc",
     "name": "VLC",
+    "sourcePlatforms": {
+      "Audio CDs": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
+    },
     "summary": "Open audio files, discs or a network stream in a player that runs on phones and desktops.",
     "categories": [
       "Personal library"
@@ -71,7 +82,7 @@
     "offline": "Local files play offline. Desktop builds also play audio CDs.",
     "maintenance": "Desktop v3.0.24 released September 2026.",
     "url": "https://www.videolan.org/vlc/",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "released": "2026-09-01",
     "image": "/media/vlc.webp",
@@ -79,6 +90,21 @@
     "license": {
       "name": "GPL-2.0-or-later",
       "url": "https://github.com/videolan/vlc/blob/master/COPYING"
+    },
+    "features": [
+      "Skins",
+      "Playlist import & export"
+    ],
+    "featurePlatforms": {
+      "Skins": [
+        "Windows",
+        "Linux"
+      ],
+      "Playlist import & export": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
     }
   },
   {
@@ -99,7 +125,7 @@
     "offline": "Plays files from local storage offline.",
     "maintenance": "Version 2026.1 released April 2026.",
     "url": "https://apps.gnome.org/Amberol/",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "released": "2026-04-05",
     "image": "/media/amberol.webp",
@@ -108,7 +134,10 @@
       "name": "GPL-3.0-or-later",
       "url": "https://gitlab.gnome.org/World/amberol/-/blob/main/LICENSES/GPL-3.0-or-later.txt"
     },
-    "sourceUrl": "https://gitlab.gnome.org/World/amberol"
+    "sourceUrl": "https://gitlab.gnome.org/World/amberol",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "elisa",
@@ -131,7 +160,7 @@
     "offline": "Local files play offline.",
     "maintenance": "KDE released v26.08.3 in November 2026.",
     "url": "https://apps.kde.org/elisa/",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "released": "2026-11-01",
     "image": "/media/elisa.webp",
@@ -139,7 +168,11 @@
     "license": {
       "name": "LGPL-3.0-or-later",
       "url": "https://github.com/KDE/elisa/blob/master/COPYING"
-    }
+    },
+    "features": [
+      "Playlist import & export",
+      "Song ratings"
+    ]
   },
   {
     "id": "audacious",
@@ -163,7 +196,7 @@
     "offline": "Local files and audio CDs play offline.",
     "maintenance": "Version 4.6.2 released October 2026.",
     "url": "https://audacious-media-player.org/",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/audacious.webp",
     "screenshotSource": "https://audacious-media-player.org/",
@@ -172,7 +205,8 @@
       "url": "https://github.com/audacious-media-player/audacious/blob/master/COPYING"
     },
     "features": [
-      "Skins"
+      "Skins",
+      "Playlist import & export"
     ]
   },
   {
@@ -193,14 +227,17 @@
     "offline": "Plays music stored on the device offline.",
     "maintenance": "Version 1.8.6 released November 2026.",
     "url": "https://www.fossify.org/apps/music-player",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/fossify-music-player.webp",
     "screenshotSource": "https://www.fossify.org/apps/music-player",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/FossifyOrg/Music-Player/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "strawberry",
@@ -225,7 +262,7 @@
     "offline": "Plays local files offline.",
     "maintenance": "1.2.31 released in October 2026.",
     "url": "https://github.com/strawberrymusicplayer/strawberry",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/strawberry.webp",
     "screenshotSource": "https://www.strawberrymusicplayer.org/",
@@ -233,7 +270,11 @@
       "name": "GPL-3.0-or-later",
       "url": "https://github.com/strawberrymusicplayer/strawberry/blob/master/COPYING"
     },
-    "website": "https://www.strawberrymusicplayer.org/"
+    "website": "https://www.strawberrymusicplayer.org/",
+    "features": [
+      "Song ratings",
+      "Playlist import & export"
+    ]
   },
   {
     "id": "quodlibet",
@@ -288,14 +329,17 @@
     "offline": "Plays local files offline.",
     "maintenance": "1.1.2 released in August 2026.",
     "url": "https://github.com/FoedusProgramme/Gramophone",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/gramophone.webp",
     "screenshotSource": "https://github.com/FoedusProgramme/Gramophone",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/FoedusProgramme/Gramophone/blob/beta/LICENSE"
-    }
+    },
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "retro-music",
@@ -315,7 +359,7 @@
     "offline": "Plays local files offline.",
     "maintenance": "7.0.3 released in August 2026.",
     "url": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/retro-music.webp",
     "screenshotSource": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
@@ -323,7 +367,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/RetroMusicPlayer/RetroMusicPlayer/blob/dev/LICENSE.md"
     },
-    "website": "https://retromusic.app"
+    "website": "https://retromusic.app",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "kew",
@@ -384,14 +431,17 @@
     "offline": "Plays local files and supports offline downloads from compatible servers.",
     "maintenance": "v0.4.0 released in October 2026.",
     "url": "https://github.com/PixelPlayerHQ/PixelPlayerOSS",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/pixelplayeross.webp",
     "screenshotSource": "https://github.com/PixelPlayerHQ/PixelPlayerOSS#readme",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/PixelPlayerHQ/PixelPlayerOSS/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "macamp",
@@ -458,7 +508,7 @@
     "offline": "Plays large local libraries completely offline.",
     "maintenance": "Desktop v22.0.0 active December 15, 2026.",
     "url": "https://github.com/lokal-music/desktop",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/lokal.webp",
     "screenshotSource": "https://github.com/lokal-music/desktop/blob/main/docs/screenshots/home.webp",
@@ -466,7 +516,17 @@
       "name": "MIT",
       "url": "https://github.com/lokal-music/desktop/blob/main/LICENSE"
     },
-    "website": "https://lokal-music.github.io/desktop/"
+    "website": "https://lokal-music.github.io/desktop/",
+    "features": [
+      "Playlist import & export"
+    ],
+    "featurePlatforms": {
+      "Playlist import & export": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
+    }
   },
   {
     "id": "vynody",
@@ -490,7 +550,7 @@
     "offline": "Built for offline local music libraries.",
     "maintenance": "3.11.0 released December 14, 2026.",
     "url": "https://github.com/axel10/vynody",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/vynody.webp",
     "screenshotSource": "https://github.com/axel10/vynody/blob/main/assets/readme/general_playback_pc.jpg",
@@ -498,7 +558,20 @@
       "name": "GPL-3.0",
       "url": "https://github.com/axel10/vynody/blob/main/LICENSE"
     },
-    "website": "https://axel10.github.io/vynody_site/"
+    "website": "https://axel10.github.io/vynody_site/",
+    "features": [
+      "Song ratings",
+      "Playlist import & export",
+      "Written in Rust"
+    ],
+    "featurePlatforms": {
+      "Written in Rust": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS"
+      ]
+    }
   },
   {
     "id": "latentjam",
@@ -681,14 +754,18 @@
     "offline": "Plays local audio files offline; sideloaded via IPA (AltStore, SideStore, or FlareStore).",
     "maintenance": "v1.1.405 released December 17, 2026.",
     "url": "https://github.com/SRJW/amp",
-    "checked": "2026-12-18",
+    "checked": "2026-12-27",
     "added": "2026-12-18",
     "image": "/media/amp.webp",
     "screenshotSource": "https://github.com/SRJW/amp/blob/without-animated-art/docs/screenshots/app/now-playing.png",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/SRJW/amp/blob/without-animated-art/LICENSE"
-    }
+    },
+    "features": [
+      "Song ratings",
+      "Skins"
+    ]
   },
   {
     "id": "wave-player",
@@ -741,7 +818,7 @@
     "offline": "Local music plays offline. Samba shares need a network connection.",
     "maintenance": "v4.6.2 released June 27, 2026.",
     "url": "https://github.com/neithern/g4music",
-    "checked": "2026-12-23",
+    "checked": "2026-12-27",
     "added": "2026-12-23",
     "image": "/media/gapless.webp",
     "screenshotSource": "https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/window.png",
@@ -751,7 +828,10 @@
     },
     "released": "2026-06-27",
     "website": "https://flathub.org/apps/com.github.neithern.g4music",
-    "sourceUrl": "https://gitlab.gnome.org/neithern/g4music"
+    "sourceUrl": "https://gitlab.gnome.org/neithern/g4music",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "fooyin",

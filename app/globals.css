@@ -117,13 +117,21 @@ h1 em{font-family:Instrument,Georgia,serif;color:var(--accent);font-size:1.11em;
 .category-bar button,.category-bar .category-link{display:flex;align-items:center;gap:.48rem;padding:.5rem .86rem;min-height:39px;border:1px solid var(--line);background:#fcfbf8;border-radius:100px;font-weight:600;font-size:.88rem;white-space:nowrap;text-decoration:none}
 .category-bar .category-link span{font-size:.76rem;background:#eae9df;border-radius:10px;padding:.05rem .42rem;color:var(--muted)}
 .category-bar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.filter-row{justify-content:space-between;gap:1rem;margin:0 0 1.1rem}
+.filter-row{justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem;margin:0 0 1.1rem}
 .filters,.sort{gap:.55rem;flex-wrap:wrap}
+.sort {margin-left:auto;white-space:nowrap}
+.result-count {
+  color: #21362a;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0 .45rem 0 .95rem;
+  border-left: 1px solid var(--line);
+}
 .select-control{position:relative;display:inline-flex;align-items:center;min-height:34px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:#44473d;max-width:100%}
 .select-control>svg:first-child:not(:last-child){position:absolute;left:.65rem;pointer-events:none}
 .select-control>svg:last-child{position:absolute;right:.55rem;pointer-events:none}
 .select-control select{appearance:none;border:none;background:none;font-size:.88rem;padding:.36rem 1.7rem .36rem .6rem;line-height:1.4;min-width:0;max-width:210px;border-radius:5px}
-.filters .select-control select{padding-left:2.05rem}
+.filters .select-control select{padding-left:2.05rem;max-width:none;font-variant-numeric:tabular-nums}
 .sort>span{font-size:.88rem;color:var(--muted)}.sort .select-control{border-color:transparent}.sort select{font-weight:650}
 .reset{font-size:.85rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
@@ -442,26 +450,36 @@ dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right
 .feature-options button[aria-pressed=true] { color: #fff9e8; border-color: #21362a; background: #21362a }
 .feature-options p { margin-top: .7rem; color: var(--muted); font-size: .82rem }
 .load { justify-content: center; gap: .7rem }
+@media (max-width: 1110px) {
+  .directory .sort {
+    width: 100%; justify-content: flex-end; gap: .7rem;
+    padding-top: .45rem; border-top: 1px solid var(--line);
+  }
+}
 @media (max-width: 570px) {
   .filter-row .filters { display: contents }
   .filters label.select-control { flex: 1 1 42%; min-width: 0 }
   .filters label.select-control select { width: 100%; max-width: none }
-  .filter-row .reset { order: 1; flex-basis: 100%; text-align: left; padding: .25rem 0 }
+  .filter-row .reset { margin-left: auto; padding: .25rem 0 }
+  .directory .sort { justify-content: space-between; gap: .3rem }
+  .directory .sort .select-control { margin-right: auto }
+  .result-count { font-size: .82rem; padding-inline: .65rem .25rem }
   .filters .feature-toggle, .feature-options button { font-size: .82rem }
   .feature-options { padding: .75rem }
   .feature-options button { padding: .45rem .55rem }
 }
 @media (max-width: 410px) {
-  .size-toggle span { display: none }
+  .filters label.select-control > svg:first-child { display: none }
+  .filters label.select-control select { padding-left: 8px; padding-right: 22px }
   .directory .filter-row { gap: 6px }
   .filters .feature-toggle { gap: 4px; padding-inline: 7px }
 }
 @media (max-width: 365px) {
   .filters .feature-toggle svg:last-child { display: none }
-  .filters label.select-control select { padding-inline: 26px 20px; font-size: 12px }
-  .filters label.select-control > svg:first-child { left: 6px }
+  .filters label.select-control select { padding-inline: 6px 20px; font-size: 12px }
   .filters label.select-control > svg:last-child { right: 4px }
-  .directory .sort select, .size-toggle, .filters .feature-toggle { font-size: 12px }
+  .directory .sort select, .size-toggle, .filters .feature-toggle, .result-count { font-size: 12px }
+  .result-count { padding-inline: 7px 2px }
   .directory .sort select { padding-right: 19px }
   .size-toggle { padding-left: 7px }
   .hero .searchbox { gap: 6px; padding-inline: 8px }

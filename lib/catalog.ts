@@ -12,6 +12,7 @@ export type Listing = {
   platforms: string[];
   sources: string[];
   features?: string[];
+  featurePlatforms?: Record<string, string[]>;
   sourcePlatforms?: Record<string, string[]>;
   price: string;
   costNote?: string;

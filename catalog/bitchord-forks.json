@@ -61,7 +61,7 @@
     "offline": "Play local files and downloaded tracks offline.",
     "maintenance": "v2.0.3 released in December 2026.",
     "url": "https://github.com/shteeeb/Dial",
-    "checked": "2026-12-10",
+    "checked": "2026-12-27",
     "added": "2026-12-10",
     "image": "/media/dial.webp",
     "screenshotSource": "https://github.com/shteeeb/Dial/blob/main/docs/screenshots/01-overview.jpg",
@@ -72,7 +72,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/shteeeb/Dial/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "auris",
@@ -97,7 +100,7 @@
     "offline": "Cache and download tracks for offline playback.",
     "maintenance": "v3.3 released November 25, 2026.",
     "url": "https://github.com/OreoMuncher45/Auris",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/auris.webp",
     "screenshotSource": "https://auris.shehriyar.ink",
@@ -109,7 +112,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/OreoMuncher45/Auris/blob/main/LICENSE"
     },
-    "website": "https://auris.shehriyar.ink"
+    "website": "https://auris.shehriyar.ink",
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "rechord",
@@ -216,7 +222,7 @@
     "offline": "Supports local files and cached playback.",
     "maintenance": "v1.10.4 released December 13, 2026.",
     "url": "https://github.com/Bntagaaa/BitChord-Desktop-Revived",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/bitchord-desktop-revived.webp",
     "screenshotSource": "https://github.com/Bntagaaa/BitChord-Desktop-Revived#readme",
@@ -227,7 +233,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/Bntagaaa/BitChord-Desktop-Revived/blob/1.10.4-final/LICENSE"
-    }
+    },
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "kuromusic",
@@ -284,7 +293,7 @@
     "offline": "Download tracks and play local audio offline.",
     "maintenance": "v1.0.10 released December 3, 2026.",
     "url": "https://github.com/darkvoidz/TuneTable",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/tunetable.webp",
     "screenshotSource": "https://github.com/darkvoidz/TuneTable/blob/main/docs/readme/style-glow.jpg",
@@ -296,7 +305,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/darkvoidz/TuneTable/blob/main/LICENSE"
     },
-    "website": "https://darkvoidz.github.io/TuneTable/"
+    "website": "https://darkvoidz.github.io/TuneTable/",
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "bitchord-ios",

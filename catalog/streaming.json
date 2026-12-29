@@ -55,14 +55,19 @@
     "offline": "Download tracks with their metadata for offline listening.",
     "maintenance": "6.2.0 released December 8, 2026.",
     "url": "https://github.com/team-spotube/spotube",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/spotube.webp",
     "screenshotSource": "https://github.com/team-spotube/spotube/blob/master/assets/screenshots/home-desktop-dark.png",
     "license": {
       "name": "AGPL-3.0",
       "url": "https://github.com/team-spotube/spotube/blob/master/LICENSE"
-    }
+    },
+    "features": [
+      "Written in Rust",
+      "Skins",
+      "Playlist import & export"
+    ]
   },
   {
     "id": "pear-desktop",
@@ -242,14 +247,17 @@
     "offline": "Uses TIDAL’s web player. Offline playback is undocumented.",
     "maintenance": "9.0.1 released November 2, 2026.",
     "url": "https://github.com/Mastermindzh/tidal-hifi",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/tidal-hifi.webp",
     "screenshotSource": "https://github.com/Mastermindzh/tidal-hifi",
     "license": {
       "name": "MIT",
       "url": "https://github.com/Mastermindzh/tidal-hifi/blob/master/LICENSE"
-    }
+    },
+    "features": [
+      "Skins"
+    ]
   },
   {
     "id": "simpmusic",
@@ -366,14 +374,17 @@
     "offline": "Download or cache music for offline listening.",
     "maintenance": "5.3.0 released November 24, 2026.",
     "url": "https://github.com/Clash-Projects/LastWave-Native",
-    "checked": "2026-12-08",
+    "checked": "2026-12-27",
     "added": "2026-12-08",
     "image": "/media/lastwave.webp",
     "screenshotSource": "https://github.com/Clash-Projects/LastWave-Native/blob/main/assets/LastWave_banner_v2_1440p.png",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/Clash-Projects/LastWave-Native/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "outertune",
@@ -455,14 +466,17 @@
     "maintenance": "10.1.0 released in December 2026. The project describes the app as beta.",
     "url": "https://github.com/realidkroo/Mochy-Music",
     "website": "https://mochy.fun/",
-    "checked": "2026-12-10",
+    "checked": "2026-12-27",
     "added": "2026-12-10",
     "image": "/media/mochy-music.webp",
     "screenshotSource": "https://github.com/realidkroo/Mochy-Music#some-prview",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/realidkroo/Mochy-Music/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Skins"
+    ]
   },
   {
     "id": "prism",
@@ -625,7 +639,7 @@
     "offline": "Plays local files offline; supports Wasm plugins and yt-dlp.",
     "maintenance": "v3.0.1 released December 15, 2026.",
     "url": "https://github.com/bjarneo/cliamp",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/cliamp.webp",
     "screenshotSource": "https://github.com/bjarneo/cliamp/blob/main/site/src/assets/cliamp-cover.webp",
@@ -633,7 +647,10 @@
       "name": "MIT",
       "url": "https://github.com/bjarneo/cliamp/blob/main/LICENSE"
     },
-    "website": "https://cliamp.stream"
+    "website": "https://cliamp.stream",
+    "features": [
+      "Skins"
+    ]
   },
   {
     "id": "ytm-rs",
@@ -691,9 +708,9 @@
     "price": "Free",
     "account": "No Levyra account needed; Google sign-in is optional.",
     "offline": "Download tracks and manage local files offline.",
-    "maintenance": "v3.2.11 released December 13, 2026.",
+    "maintenance": "Version 3.2.13 released December 23, 2026. The Spotify skin is in the Android skin picker.",
     "url": "https://github.com/LUC4N3X/Levyra-deepsound",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/levyra.webp",
     "screenshotSource": "https://github.com/LUC4N3X/Levyra-deepsound/blob/main/docs/assets/levyra-atelier/player.png",
@@ -707,7 +724,21 @@
       "Custom layouts",
       "Playlist import & export",
       "Spotify-style layout"
-    ]
+    ],
+    "featurePlatforms": {
+      "Skins": [
+        "Android"
+      ],
+      "Custom layouts": [
+        "Android"
+      ],
+      "Playlist import & export": [
+        "Android"
+      ],
+      "Spotify-style layout": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "sonora",
@@ -904,7 +935,7 @@
     "offline": "Supports local files and cached downloads offline.",
     "maintenance": "v1.5.2 released August 15, 2026.",
     "url": "https://github.com/cosmictaserdev-creator/Convx",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/convx.webp",
     "screenshotSource": "https://cosmictaser.de5.net",
@@ -916,7 +947,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/cosmictaserdev-creator/Convx/blob/main/LICENSE"
     },
-    "website": "https://cosmictaser.de5.net"
+    "website": "https://cosmictaser.de5.net",
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "ytmdesktop2",
@@ -972,7 +1006,7 @@
     "offline": "Download tracks and play local files offline.",
     "maintenance": "v1.2.0 released December 9, 2026.",
     "url": "https://github.com/justshivv/Opentune",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/opentune.webp",
     "screenshotSource": "https://github.com/justshivv/Opentune/blob/main/docs/cards/01-taste.webp",
@@ -980,7 +1014,18 @@
       "name": "GPL-3.0",
       "url": "https://github.com/justshivv/Opentune/blob/main/LICENSE"
     },
-    "website": "https://justshivv.github.io/Opentune/"
+    "website": "https://justshivv.github.io/Opentune/",
+    "features": [
+      "Custom layouts"
+    ],
+    "featurePlatforms": {
+      "Custom layouts": [
+        "Android",
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
+    }
   },
   {
     "id": "musike",
@@ -1035,7 +1080,7 @@
     "offline": "Download tracks for offline desktop listening.",
     "maintenance": "v1.6.0 released December 3, 2026.",
     "url": "https://github.com/noFAYZ/zuno",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/zuno.webp",
     "screenshotSource": "https://github.com/noFAYZ/zuno/blob/main/assets/img/zuno-d1-1.2.PNG",
@@ -1047,7 +1092,12 @@
       "name": "Apache-2.0",
       "url": "https://github.com/noFAYZ/zuno/blob/main/LICENSE"
     },
-    "website": "https://zuno.fayzan.xyz"
+    "website": "https://zuno.fayzan.xyz",
+    "features": [
+      "Written in Rust",
+      "Skins",
+      "Playlist import & export"
+    ]
   },
   {
     "id": "soranix",
@@ -1112,7 +1162,7 @@
     "offline": "Supports offline caching and downloaded tracks.",
     "maintenance": "v1.5.0 released December 10, 2026.",
     "url": "https://github.com/aarush-io/melo",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/melo.webp",
     "screenshotSource": "https://github.com/aarush-io/melo/blob/main/docs/assets/img/readme/player.png",
@@ -1120,7 +1170,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/aarush-io/melo/blob/main/LICENSE"
     },
-    "website": "https://melo.aarushsagar.com"
+    "website": "https://melo.aarushsagar.com",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "pixelmusic",
@@ -1144,7 +1197,7 @@
     "offline": "Plays local hi-res files up to 24-bit/192kHz offline.",
     "maintenance": "v2.0 released December 12, 2026.",
     "url": "https://github.com/ianshulyadav/PixelMusic",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/pixelmusic.webp",
     "screenshotSource": "https://github.com/ianshulyadav/PixelMusic/blob/main/assets/site/s-player.webp",
@@ -1152,7 +1205,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/ianshulyadav/PixelMusic/blob/main/LICENSE"
     },
-    "website": "https://pixelmusic.me"
+    "website": "https://pixelmusic.me",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "riplay",
@@ -1177,13 +1233,25 @@
     "offline": "Plays local files offline.",
     "maintenance": "v0.8.9 released December 4, 2026.",
     "url": "https://github.com/fast4x/RiPlay",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/riplay.webp",
     "screenshotSource": "https://github.com/fast4x/RiPlay/blob/main/androidApp/src/main/res/drawable-nodpi/theme_preview_deck.jpg",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/fast4x/RiPlay/blob/main/LICENSE"
+    },
+    "features": [
+      "Playlist import & export",
+      "Skins"
+    ],
+    "featurePlatforms": {
+      "Playlist import & export": [
+        "Android"
+      ],
+      "Skins": [
+        "Android"
+      ]
     }
   },
   {
@@ -1207,7 +1275,7 @@
     "offline": "Offline downloads via installed extensions.",
     "maintenance": "v1.0.10 released November 26, 2026.",
     "url": "https://github.com/caruno-git/Revera",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/revera.webp",
     "screenshotSource": "https://github.com/caruno-git/Revera/blob/main/docs/screenshots/immersive-player.jpg",
@@ -1219,7 +1287,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/caruno-git/Revera/blob/main/LICENSE"
     },
-    "website": "https://revera.caruno.wtf/"
+    "website": "https://revera.caruno.wtf/",
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "spatialflow",
@@ -1241,7 +1312,7 @@
     "offline": "Plays local audio files and cached downloads offline.",
     "maintenance": "v1.8.2 released October 18, 2026.",
     "url": "https://github.com/MythicalSHUB/SpatialFlow",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/spatialflow.webp",
     "screenshotSource": "https://github.com/MythicalSHUB/SpatialFlow/blob/master/AppScreenShot/1.png",
@@ -1253,7 +1324,10 @@
       "name": "Apache-2.0",
       "url": "https://github.com/MythicalSHUB/SpatialFlow/blob/master/LICENSE"
     },
-    "website": "https://spatialflow.go.altare.global/"
+    "website": "https://spatialflow.go.altare.global/",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "shadetube",
@@ -1341,7 +1415,7 @@
     "offline": "Plays local audio alongside offline cached tracks.",
     "maintenance": "v0.13.5 released December 7, 2026.",
     "url": "https://github.com/ItzSkyeYT/InterTune",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/intertune.webp",
     "screenshotSource": "https://github.com/ItzSkyeYT/InterTune/blob/visionos-fix/fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
@@ -1353,7 +1427,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/ItzSkyeYT/InterTune/blob/visionos-fix/LICENSE"
     },
-    "website": "https://intertune.app"
+    "website": "https://intertune.app",
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "aurora",
@@ -1385,7 +1462,7 @@
     "offline": "Plays local files and offline caches with bit-perfect audio options.",
     "maintenance": "V4.1.0 released November 30, 2026.",
     "url": "https://github.com/nessli420/aurora",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/aurora.webp",
     "screenshotSource": "https://github.com/nessli420/aurora/blob/main/docs/readme/phone-player.png",
@@ -1393,7 +1470,11 @@
       "name": "Apache-2.0",
       "url": "https://github.com/nessli420/aurora/blob/main/LICENSE"
     },
-    "website": "https://auroraplayer.lol"
+    "website": "https://auroraplayer.lol",
+    "features": [
+      "Custom layouts",
+      "Playlist import & export"
+    ]
   },
   {
     "id": "ink-music",
@@ -1637,7 +1718,7 @@
     "offline": "Streams online via YouTube Music.",
     "maintenance": "v1.8.3 released December 15, 2026.",
     "url": "https://github.com/ansh-logics/Dot-Play",
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "added": "2026-12-15",
     "image": "/media/dot-play.webp",
     "screenshotSource": "https://github.com/ansh-logics/Dot-Play/blob/main/site/public/shots/app-apple.jpg",
@@ -1645,7 +1726,11 @@
       "name": "MIT",
       "url": "https://github.com/ansh-logics/Dot-Play/blob/main/LICENSE"
     },
-    "website": "https://dot-music.anshbhatt.space"
+    "website": "https://dot-music.anshbhatt.space",
+    "features": [
+      "Written in Rust",
+      "Skins"
+    ]
   },
   {
     "id": "mutui",
@@ -1771,7 +1856,7 @@
     "offline": "Download songs or replay cached tracks offline.",
     "maintenance": "b7.0.4-r13 released December 21, 2026.",
     "url": "https://github.com/vivizzz007/vivi-music",
-    "checked": "2026-12-23",
+    "checked": "2026-12-27",
     "added": "2026-12-23",
     "image": "/media/vivi-music.webp",
     "screenshotSource": "https://github.com/vivizzz007/vivi-music/blob/main/assets/screenshots/2.png",
@@ -1779,7 +1864,11 @@
       "name": "GPL-3.0",
       "url": "https://github.com/vivizzz007/vivi-music/blob/main/LICENSE"
     },
-    "website": "https://vivimusic.mkmdevilmi.workers.dev/"
+    "website": "https://vivimusic.mkmdevilmi.workers.dev/",
+    "features": [
+      "Playlist import & export",
+      "Custom layouts"
+    ]
   },
   {
     "id": "sone",
@@ -1800,14 +1889,18 @@
     "offline": "Streaming only. SONE does not download songs for offline listening.",
     "maintenance": "v0.24.0 released December 21, 2026.",
     "url": "https://github.com/lullabyX/sone",
-    "checked": "2026-12-23",
+    "checked": "2026-12-27",
     "added": "2026-12-23",
     "image": "/media/sone.webp",
     "screenshotSource": "https://github.com/lullabyX/sone/blob/master/data/sone_drawer_readme.png",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/lullabyX/sone/blob/master/LICENSE"
-    }
+    },
+    "features": [
+      "Written in Rust",
+      "Skins"
+    ]
   },
   {
     "id": "featherplay",
@@ -1895,14 +1988,17 @@
     "offline": "Local files and cached songs play offline.",
     "maintenance": "2.0.9 released December 12, 2026.",
     "url": "https://github.com/heyjumanji/ViWaves",
-    "checked": "2026-12-23",
+    "checked": "2026-12-27",
     "added": "2026-12-23",
     "image": "/media/viwaves.webp",
     "screenshotSource": "https://iili.io/nPFaBHJ.jpg",
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/heyjumanji/ViWaves/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "tarane",
@@ -1922,7 +2018,7 @@
     "offline": "Play downloads, cached tracks and a mix of frequently played songs offline.",
     "maintenance": "v1.2.1 released December 15, 2026.",
     "url": "https://github.com/manish0467/tarane",
-    "checked": "2026-12-23",
+    "checked": "2026-12-27",
     "added": "2026-12-23",
     "image": "/media/tarane.webp",
     "screenshotSource": "https://github.com/manish0467/tarane/blob/main/tarane-site/public/shots/player.webp",
@@ -1930,7 +2026,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/manish0467/tarane/blob/main/LICENSE"
     },
-    "website": "https://tarane.gettarane.workers.dev/"
+    "website": "https://tarane.gettarane.workers.dev/",
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "vibra",
@@ -1954,7 +2053,7 @@
     "offline": "Play local files and downloaded tracks offline.",
     "maintenance": "v2.1.0 released December 21, 2026.",
     "url": "https://github.com/progettarsi/vibra-music",
-    "checked": "2026-12-23",
+    "checked": "2026-12-27",
     "added": "2026-12-23",
     "image": "/media/vibra.webp",
     "screenshotSource": "https://github.com/progettarsi/vibra-music/blob/main/screenshots/02_now_playing.png",
@@ -1965,7 +2064,10 @@
     "forkOf": {
       "name": "ArchiveTune",
       "url": "https://github.com/rukamori/ArchiveTune"
-    }
+    },
+    "features": [
+      "Playlist import & export"
+    ]
   },
   {
     "id": "obscuretune",
@@ -1985,7 +2087,7 @@
     "offline": "Play cached songs offline and save downloads to the device or an SD card.",
     "maintenance": "v1.1.2 released December 21, 2026.",
     "url": "https://github.com/ObscureNexus/ObscureTune",
-    "checked": "2026-12-23",
+    "checked": "2026-12-27",
     "added": "2026-12-23",
     "image": "/media/obscuretune.webp",
     "screenshotSource": "https://github.com/ObscureNexus/ObscureTune/blob/main/docs/media/library-queue-player.webp",
@@ -1996,7 +2098,10 @@
     "forkOf": {
       "name": "Metrolist",
       "url": "https://github.com/MetrolistGroup/Metrolist"
-    }
+    },
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "vmusic",
@@ -2120,7 +2225,7 @@
     "offline": "Plays local files and downloaded songs.",
     "maintenance": "Published releases on GitHub.",
     "url": "https://github.com/shubh72010/Greeny-Goblins",
-    "checked": "2026-12-24",
+    "checked": "2026-12-27",
     "added": "2026-12-24",
     "image": "/media/jusplayer.webp",
     "screenshotSource": "https://github.com/shubh72010/Greeny-Goblins/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_7.png",
@@ -2131,7 +2236,10 @@
     "forkOf": {
       "name": "ArchiveTune",
       "url": "https://github.com/rukamori/ArchiveTune"
-    }
+    },
+    "features": [
+      "Custom layouts"
+    ]
   },
   {
     "id": "spotifry",
@@ -2300,7 +2408,11 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/Flow-Tube/Flow/blob/v3.0.5/License"
-    }
+    },
+    "features": [
+      "Playlist import & export",
+      "Skins"
+    ]
   },
   {
     "id": "echo-music",

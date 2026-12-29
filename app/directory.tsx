@@ -9,7 +9,7 @@ import { enabled, privacySignal, track, trackPage } from "./track";
 import { type Placement } from "../lib/analytics/events";
 import { landingInvite } from "../lib/discord.json";
 import { addedDate, byAdded, byName, byStars, discover } from "../lib/discover";
-import { compatible, matchQuery, normalize } from "../lib/search";
+import { filterApps, matchQuery, normalize } from "../lib/search";
 import type { Listing } from "../lib/catalog";
 import {
   ArrowLeft, AudioLines, Bookmark, Calendar, Check, ChevronDown, Disc3, GitFork, Grid2X2, HardDrive,
@@ -177,12 +177,15 @@ function Suggest({ close }: { close: () => void }) {
   </Dialog>;
 }
 
-function SelectFilter({ label, ariaLabel = label, value, set, options, icon }: {
+function SelectFilter({ label, ariaLabel = label, value, set, options, icon, counts }: {
   label: string; ariaLabel?: string; value: string; set: (value: string) => void; options: string[]; icon?: ReactNode;
+  counts?: Map<string, number>;
 }) {
   return <label className="select-control">{icon}
     <select aria-label={ariaLabel} value={value} onChange={e => set(e.target.value)}>
-      <option value="">{label}</option>{options.map(o => <option key={o}>{o}</option>)}
+      {["", ...options].map(option => <option key={option} value={option}>
+        {option || label}{counts && ` (${counts.get(option) ?? 0})`}
+      </option>)}
     </select><ChevronDown size={14} aria-hidden="true" />
   </label>;
 }
@@ -297,9 +300,9 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   const sources = [...new Set(pool.flatMap(a => a.sources))].sort((a,b) => a.localeCompare(b));
   const featureOptions = [...new Set(pool.flatMap(app => app.features ?? []))].sort();
   const matchesText = matchQuery(query);
-  const matches = pool.filter(app => (!savedOnly || saved.includes(app.id)) &&
-    (category === defaultCategory || app.categories.includes(category)) &&
-    compatible(app, platform, source, features) && matchesText(app));
+  const shelf = savedOnly ? pool.filter(app => saved.includes(app.id)) : pool;
+  const candidates = category === defaultCategory ? shelf : shelf.filter(app => app.categories.includes(category));
+  const { matches, platformCounts, sourceCounts } = filterApps(candidates, platform, source, features, query);
   const filtered = sort ? matches : discover(matches);
   const term = normalize(query);
   const searching = !!term;
@@ -307,7 +310,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     filtered.sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term));
   }
   const hiddenMatches = searching && !filtered.length
-    ? pool.filter(app => (!savedOnly || saved.includes(app.id)) && matchesText(app)) : [];
+    ? shelf.filter(matchesText) : [];
   const otherMatches = searching && !savedOnly && !filtered.length && !hiddenMatches.length
     ? (isForksPage ? mainApps : forkApps).filter(matchesText) : [];
   const otherPath = isForksPage ? "/" : "/bitchord-forks";
@@ -345,7 +348,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   const website = active?.website ?? (active && !projectIsGitHub ? active.url : undefined);
   const repoUrl = active && githubUrl(active);
   const visible = showAll ? filtered : filtered.slice(0, limit);
-  const countLabel = savedOnly ? "saved app" : hasFilters ? "matching app" : isForksPage ? "open-source fork" : "open-source music app";
+  const countLabel = savedOnly ? "saved app" : isForksPage ? "open-source fork" : "open-source music app";
   const colorFor = (a: Listing) => featuredColors[a.id] ?? colors[apps.indexOf(a) % colors.length];
 
   return <>
@@ -379,9 +382,9 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     <main className="directory wrap" id="directory" ref={section} aria-labelledby="directory-title">
       <div className="hero">
         <div className="hero-copy">
-          <div className="eyebrow" aria-live="polite" aria-atomic="true">
+          <div className="eyebrow">
             {savedOnly ? <Bookmark size={17}/> : isForksPage ? <GitFork size={17}/> : <AudioLines size={17}/>}
-            {filtered.length} {countLabel}{filtered.length === 1 ? "" : "s"}
+            {shelf.length} {countLabel}{shelf.length === 1 ? "" : "s"}
           </div>
           <h1 id="directory-title">{savedOnly ? <>Saved <em>apps.</em></> :
             isForksPage ? <>BitChord <em>forks.</em></> : <>Play it <em>your way.</em></>}</h1>
@@ -412,8 +415,8 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           </Link>}
         </div>
         <div className="filter-row"><div className="filters">
-          <SelectFilter label="All platforms" value={platform} set={v => { setPlatform(v); setLimit(pageSize); }} options={allPlatforms} icon={<MonitorSmartphone size={16} />} />
-          <SelectFilter label="All sources" value={source} set={v => { setSource(v); setLimit(pageSize); }} options={sources} icon={<Layers size={16} />} />
+          <SelectFilter label="All platforms" counts={platformCounts} value={platform} set={v => { setPlatform(v); setLimit(pageSize); }} options={allPlatforms} icon={<MonitorSmartphone size={16} />} />
+          <SelectFilter label="All sources" counts={sourceCounts} value={source} set={v => { setSource(v); setLimit(pageSize); }} options={sources} icon={<Layers size={16} />} />
           <button className="select-control feature-toggle" aria-expanded={showFeatures} aria-controls="feature-options"
             onClick={() => setShowFeatures(!showFeatures)}>
             <SlidersHorizontal size={15}/>Features{features.length > 0 && " (" + features.length + ")"}<ChevronDown size={14}/>
@@ -424,8 +427,11 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             <span>Sort by</span>
             <SelectFilter label="Discover" ariaLabel="Sort apps" value={sort}
               set={value => updatePreferences(value, showAll)} options={sortOptions}/>
+            <strong className="result-count" role="status" aria-atomic="true">
+              {filtered.length} {filtered.length === 1 ? "match" : "matches"}
+            </strong>
             {filtered.length > pageSize && <button className="size-toggle" onClick={() => updatePreferences(sort, !showAll)}>
-              {showAll ? "Show " + pageSize : <>Show all<span> {filtered.length}</span></>}
+              {showAll ? "Show " + pageSize : "Show all"}
             </button>}
           </div>
         </div>
@@ -439,7 +445,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
               }}>{selected ? <Check size={15}/> : <Plus size={15}/>}{feature}</button>;
             })}
           </div>
-          <p>Matches all selected features. Only documented features are tagged. Support can vary by platform.</p>
+          <p>Matches every selected feature on the same platform. Only documented features are tagged.</p>
         </div>
         <div className="card-grid">
           {visible.map(app => {
@@ -548,9 +554,13 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             <div><dt><MonitorSmartphone size={16} aria-hidden="true" />Platforms</dt>
               <dd>{active.platforms.map(platform => <span key={platform}>{platform}</span>)}</dd></div>
             <div><dt><Layers size={16} aria-hidden="true" />Sources</dt>
-              <dd>{active.sources.map(source => <span key={source}>{source}</span>)}</dd></div>
+              <dd>{active.sources.map(source => <span key={source}>{source}
+                {active.sourcePlatforms?.[source] && ` (${active.sourcePlatforms[source].join(", ")})`}
+              </span>)}</dd></div>
             {active.features && <div><dt><SlidersHorizontal size={16}/>Features</dt>
-              <dd>{active.features.map(feature => <span key={feature}>{feature}</span>)}</dd></div>}
+              <dd>{active.features.map(feature => <span key={feature}>{feature}
+                {active.featurePlatforms?.[feature] && ` (${active.featurePlatforms[feature].join(", ")})`}
+              </span>)}</dd></div>}
           </dl>
           <dl className="detail-facts">
             <div><dt>App price</dt><dd>{active.price}</dd></div>

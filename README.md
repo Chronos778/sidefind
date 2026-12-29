@@ -20,7 +20,8 @@
 | BitChord forks | [Auris](https://sidefind-music.vercel.app/bitchord-forks?app=auris) or [ReChord](https://sidefind-music.vercel.app/bitchord-forks?app=rechord) |
 
 - **Filter by device and source.** Narrow down by platform, music source, and category — with a dedicated [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) page keeping community BitChord derivatives separate from the main directory.
-- **Combine features.** Choose any mix of skins, custom layouts, song ratings, playlist import and export, Spotify-style layouts and Rust. Matches must have every selected feature. Tags reflect documented capabilities and can vary by platform. Untagged apps may support them too.
+- **See matches before switching.** Each platform and source shows its result count with your other filters, search and saved selection applied. The total beside the sort menu counts each app once.
+- **Combine features.** Choose any mix of skins, custom layouts, song ratings, playlist import and export, Spotify-style layouts and Rust. All selected features and the music source must work together on one platform. Open an app for platform restrictions. See the [feature checks](FEATURES.md) for examples and sources. Untagged apps may also support these features.
 - **Browse at your own pace.** Start with 18 matches and load 18 more at a time. Choose **Show all** to see every match or **Show 18** to return to batches. This browser remembers your preferred view and sort order.
 - **Discover** mixes streaming, personal library and self-hosted players. It cycles through the most starred, newest additions and most recent releases in each group, skipping apps already shown. Exact app names come first when searching. You can also sort by **GitHub stars**, **Last release**, **Newly added**, or **Name (A–Z / Z–A)**.
 - **Go straight to the code.** Select the GitHub star count or **Source** on a card to open the repository in a new tab.
@@ -52,6 +53,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run bu
 Every listing must be open source under an accepted license (see `acceptedLicenses` in [scripts/check-catalog.mjs](scripts/check-catalog.mjs)). You can submit via the **Suggest an app** button on the site or open a pull request:
 
 1. Add the app to the matching file in [catalog/](catalog/) (`streaming.json`, `library.json`, `selfhosted.json`, or `bitchord-forks.json`). Include its official link, upstream open-source license, and optional `website`, `sourceUrl`, `added`, `released`, and `forkOf` fields as needed.
+   Use `featurePlatforms` or `sourcePlatforms` to limit a listed feature or source to verified platforms. For example, Levyra has `"Spotify-style layout": ["Android"]` under `featurePlatforms`. Unrestricted tags apply across all listed platforms.
 2. Place a credited official WebP screenshot in [public/media/](public/media/) and set `image` and `screenshotSource` (or set both to `null` if no official screenshot exists).
 3. Run `node scripts/check-catalog.mjs` to validate all entries and WebP screenshots.
 4. Run `node scripts/refresh-github-stars.mjs` (with an authenticated GitHub CLI and RTK) to refresh GitHub stars, latest release tags/dates, and `pushedAt`. Apps without a verified GitHub repo sort after apps with star counts.
