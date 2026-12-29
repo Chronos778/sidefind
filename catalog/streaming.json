@@ -1276,7 +1276,6 @@
     },
     "website": "https://pixelmusic.me",
     "features": [
-      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -2302,7 +2301,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/MixifyTeam/Mixify/blob/main/LICENSE"
     },
-    "website": "https://mixify.co.in/"
+    "website": "https://mixify.co.in/",
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "jusplayer",

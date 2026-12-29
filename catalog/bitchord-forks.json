@@ -33,6 +33,7 @@
       "url": "https://github.com/rezapranata089-bit/Zenith/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Written in Rust"
     ]
   },
@@ -77,6 +78,7 @@
       "url": "https://github.com/shteeeb/Dial/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -117,6 +119,7 @@
     },
     "website": "https://auris.shehriyar.ink",
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -156,6 +159,7 @@
       "url": "https://github.com/dabestakoh/ReChord/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Skins"
     ]
   },
@@ -200,6 +204,14 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/impin2rex/Laya/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
     }
   },
   {
@@ -276,6 +288,7 @@
     },
     "website": "https://kiritoapt2.github.io/KuroMusic-Web/",
     "features": [
+      "Android Auto",
       "Skins"
     ]
   },
@@ -313,6 +326,7 @@
     },
     "website": "https://darkvoidz.github.io/TuneTable/",
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -394,9 +408,21 @@
       "url": "https://github.com/sudhanshu632008-hash/MusicpagluNew/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Custom layouts",
       "Skins"
-    ]
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ],
+      "Custom layouts": [
+        "Android"
+      ],
+      "Skins": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "tubemusic",

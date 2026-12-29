@@ -208,6 +208,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   const [suggest, setSuggest] = useState(false);
   const section = useRef<HTMLElement>(null);
   const directorySearch = useRef<HTMLInputElement>(null);
+  const typed = useRef(false);
 
   const forkApps = apps.filter(a => a.categories.includes(bitchordForksCategory));
   const mainApps = apps.filter(a => !a.categories.includes(bitchordForksCategory));
@@ -280,22 +281,23 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   }, [apps, isForksPage]);
 
   function syncUrl(patch: { category?: string; platform?: string; source?: string; features?: string[]; q?: string; sort?: string }) {
+    // Write every filter each time, so a blocked update is corrected by the next change.
+    const next = { category, platform, source, features, q: query, ...patch };
     const url = new URL(location.href);
     const setParam = (key: string, value: string | undefined) => {
       if (value === undefined) return;
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     };
-    setParam("category", patch.category === defaultCategory ? "" : patch.category);
-    setParam("platform", patch.platform);
-    setParam("source", patch.source);
-    setParam("q", patch.q?.trim());
-    setParam("sort", patch.sort);
-    if (patch.features !== undefined) {
-      url.searchParams.delete("feature");
-      for (const feature of patch.features) url.searchParams.append("feature", feature);
-    }
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    setParam("category", next.category === defaultCategory ? "" : next.category);
+    setParam("platform", next.platform);
+    setParam("source", next.source);
+    setParam("q", next.q.trim());
+    setParam("sort", next.sort);
+    url.searchParams.delete("feature");
+    for (const feature of next.features) url.searchParams.append("feature", feature);
+    try { if (url.href !== location.href) history.replaceState(history.state, "", url); }
+    catch { /* Safari blocks rapid updates. The filters still apply. */ }
   }
 
   function updatePreferences(nextSort: string, all: boolean) {
@@ -337,12 +339,20 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   }
   function jump() { section.current?.scrollIntoView({ block: "start" }); }
   function updateSearch(value: string) {
+    typed.current = true;
     setQuery(value);
     setLimit(pageSize);
     syncUrl({ q: value });
   }
   function navigate(onlySaved: boolean) {
     clearFilters(); setShowFeatures(false); setSavedOnly(onlySaved); jump();
+  }
+  // Next.js keeps this page's filters when a link points to the page itself.
+  function goHome(event: MouseEvent<HTMLAnchorElement>) {
+    if (isForksPage || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(false);
+    window.scrollTo(0, 0);
   }
   const pool = savedOnly ? apps : baseApps;
   const sources = [...new Set(pool.flatMap(a => a.sources))].sort((a,b) => a.localeCompare(b));
@@ -385,7 +395,8 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   const lastSearch = useRef("");
   useEffect(() => {
     if (savedOnly || term.length < 2) { lastSearch.current = ""; return; }
-    if (lastSearch.current === term) return;
+    // A search opened from a link is not a new search.
+    if (!typed.current || lastSearch.current === term) return;
     const timer = window.setTimeout(() => {
       lastSearch.current = term;
       track({ kind: "search", term, empty: emptySearch });
@@ -403,7 +414,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     <a className="skip" href="#directory">Skip to directory</a>
     <Analytics />
     <header className="topbar"><div className="wrap nav-inner">
-      <Link href="/" className="wordmark" aria-label="Sidefind home"><RecordMark />Sidefind</Link>
+      <Link href="/" className="wordmark" aria-label="Sidefind home" onClick={goHome}><RecordMark />Sidefind</Link>
       <nav aria-label="Main navigation" className={isForksPage ? "forks-nav" : undefined}>
         {isForksPage
           ? <Link href="/" className="nav-link">Directory</Link>
@@ -572,7 +583,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     </main>
     <footer>
       <div className="wrap">
-        <Link href="/" className="wordmark"><RecordMark/>Sidefind</Link>
+        <Link href="/" className="wordmark" onClick={goHome}><RecordMark/>Sidefind</Link>
         <div className="footer-actions">
           <Link href={isForksPage ? "/" : "/bitchord-forks"}>{isForksPage ? "Main directory" : "BitChord Forks"}</Link>
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer">GitHub repository <ExternalLink size={14} aria-hidden="true" /></a>

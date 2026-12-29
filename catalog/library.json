@@ -246,7 +246,6 @@
       "url": "https://github.com/FossifyOrg/Music-Player/blob/main/LICENSE"
     },
     "features": [
-      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -349,7 +348,6 @@
       "url": "https://github.com/FoedusProgramme/Gramophone/blob/beta/LICENSE"
     },
     "features": [
-      "Android Auto",
       "Playlist import & export"
     ]
   },
