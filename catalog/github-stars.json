@@ -939,6 +939,15 @@
         "date": "2026-08-09"
       }
     },
+    "suvmusic": {
+      "repo": "suvojeet-sengupta/SuvMusic",
+      "stars": 326,
+      "pushedAt": "2026-12-24",
+      "lastRelease": {
+        "tag": "v3.0.0.0",
+        "date": "2026-12-24"
+      }
+    },
     "tarane": {
       "repo": "manish0467/tarane",
       "stars": 6,

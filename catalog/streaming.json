@@ -2556,7 +2556,7 @@
   {
     "id": "suvmusic",
     "name": "SuvMusic",
-    "summary": "Stream from YouTube Music or HQ Audio, play local files and pick from four player styles on Android.",
+    "summary": "Stream from YouTube Music or JioSaavn, play local files and pick from four player styles on Android.",
     "categories": [
       "Streaming clients",
       "Personal library"
@@ -2566,7 +2566,7 @@
     ],
     "sources": [
       "YouTube Music",
-      "HQ Audio",
+      "JioSaavn",
       "Local files"
     ],
     "price": "Free",
@@ -2585,6 +2585,7 @@
       "url": "https://github.com/suvojeet-sengupta/SuvMusic/blob/v3.0.0.0/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Custom layouts",
       "Playlist import & export"
     ]
