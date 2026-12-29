@@ -2442,5 +2442,41 @@
       "name": "GPL-3.0",
       "url": "https://github.com/EchoMusicApp/Echo-Music/blob/v1.4.13/LICENSE"
     }
+  },
+  {
+    "id": "suvmusic",
+    "name": "SuvMusic",
+    "summary": "Stream from YouTube Music or HQ Audio, play local files and pick from four player styles on Android.",
+    "categories": [
+      "Streaming clients",
+      "Personal library"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "sources": [
+      "YouTube Music",
+      "HQ Audio",
+      "Local files"
+    ],
+    "price": "Free",
+    "account": "Works without an account. Sign in with YouTube Music to sync your playlists and library.",
+    "offline": "Download songs in HQ audio, keep cached tracks and play local files offline.",
+    "maintenance": "v3.0.0.0 released December 24, 2026.",
+    "url": "https://github.com/suvojeet-sengupta/SuvMusic",
+    "website": "https://suvojeet-sengupta.github.io/SuvMusic-Website/",
+    "checked": "2026-12-29",
+    "added": "2026-12-29",
+    "released": "2026-12-24",
+    "image": "/media/suvmusic.webp",
+    "screenshotSource": "https://github.com/suvojeet-sengupta/SuvMusic/blob/v3.0.0.0/screenshots/v3/player.jpg",
+    "license": {
+      "name": "GPL-3.0",
+      "url": "https://github.com/suvojeet-sengupta/SuvMusic/blob/v3.0.0.0/LICENSE"
+    },
+    "features": [
+      "Custom layouts",
+      "Playlist import & export"
+    ]
   }
 ]
