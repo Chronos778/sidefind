@@ -72,6 +72,18 @@
     "license": {
       "name": "MPL-2.0",
       "url": "https://github.com/finamp-app/finamp/blob/redesign/LICENSE"
+    },
+    "features": [
+      "Android Auto",
+      "Apple CarPlay"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ],
+      "Apple CarPlay": [
+        "iOS"
+      ]
     }
   },
   {
@@ -139,8 +151,14 @@
       "url": "https://github.com/BLeeEZ/amperfy/blob/master/LICENSE"
     },
     "features": [
+      "Apple CarPlay",
       "Song ratings"
-    ]
+    ],
+    "featurePlatforms": {
+      "Apple CarPlay": [
+        "iOS"
+      ]
+    }
   },
   {
     "id": "subtracks",
@@ -199,6 +217,18 @@
     "license": {
       "name": "MIT",
       "url": "https://github.com/Jellify-Music/App/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto",
+      "Apple CarPlay"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ],
+      "Apple CarPlay": [
+        "iOS"
+      ]
     }
   },
   {
@@ -262,6 +292,7 @@
       "url": "https://github.com/eddyizm/tempus/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Song ratings"
     ]
   },
@@ -391,7 +422,19 @@
       "name": "AGPL-3.0",
       "url": "https://github.com/avdept/JellyBoxPlayer/blob/main/LICENSE"
     },
-    "website": "https://jellybox.app"
+    "website": "https://jellybox.app",
+    "features": [
+      "Android Auto",
+      "Apple CarPlay"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ],
+      "Apple CarPlay": [
+        "iOS"
+      ]
+    }
   },
   {
     "id": "fathom",
@@ -426,8 +469,14 @@
     },
     "website": "https://traceapps.github.io/fathom/",
     "features": [
+      "Android Auto",
       "Custom layouts"
-    ]
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "dusk",
@@ -489,14 +538,15 @@
     "url": "https://github.com/thecrateapp/crate",
     "checked": "2026-12-27",
     "added": "2026-12-15",
-    "image": null,
-    "screenshotSource": null,
+    "image": "/media/crate.webp",
+    "screenshotSource": "https://github.com/thecrateapp/crate/blob/main/app/ryoku/public/crate-ui/crate-window.webp",
     "license": {
       "name": "AGPL-3.0",
       "url": "https://github.com/thecrateapp/crate/blob/main/LICENSE"
     },
     "website": "https://cratemusic.app",
     "features": [
+      "Android Auto",
       "Written in Rust"
     ],
     "featurePlatforms": {
@@ -504,6 +554,9 @@
         "Windows",
         "macOS",
         "Linux"
+      ],
+      "Android Auto": [
+        "Android"
       ]
     }
   },
@@ -542,10 +595,14 @@
     },
     "website": "https://cassettecat.caffeinelabs.in/",
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ],
     "featurePlatforms": {
       "Playlist import & export": [
+        "Android"
+      ],
+      "Android Auto": [
         "Android"
       ]
     }
@@ -697,6 +754,14 @@
     "website": "https://vetos5.github.io/blednify/",
     "sourcePlatforms": {
       "Local files": [
+        "Android"
+      ]
+    },
+    "features": [
+      "Android Auto"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
         "Android"
       ]
     }

@@ -28,6 +28,14 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
     }
   },
   {
@@ -64,10 +72,16 @@
       "url": "https://github.com/team-spotube/spotube/blob/master/LICENSE"
     },
     "features": [
-      "Written in Rust",
+      "Android Auto",
+      "Playlist import & export",
       "Skins",
-      "Playlist import & export"
-    ]
+      "Written in Rust"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "pear-desktop",
@@ -124,7 +138,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/z-huang/InnerTune/blob/dev/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "muffon",
@@ -289,6 +306,14 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/maxrave-dev/SimpMusic/blob/dev/LICENSE"
+    },
+    "features": [
+      "Android Auto"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
     }
   },
   {
@@ -350,7 +375,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/kushagrasinghx/BitChord/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "lastwave",
@@ -383,6 +411,7 @@
       "url": "https://github.com/Clash-Projects/LastWave-Native/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -415,7 +444,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/OuterTune/OuterTune/blob/lite/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "square",
@@ -445,7 +477,11 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/Lelonio/Square/blob/master/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto",
+      "Written in Rust"
+    ]
   },
   {
     "id": "mochy-music",
@@ -475,6 +511,7 @@
       "url": "https://github.com/realidkroo/Mochy-Music/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Skins"
     ]
   },
@@ -505,7 +542,10 @@
     "license": {
       "name": "GPL-3.0-or-later",
       "url": "https://github.com/Yigder/Prism/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "spotifast",
@@ -575,7 +615,11 @@
       "name": "GPL-3.0",
       "url": "https://github.com/rukamori/ArchiveTune/blob/main/LICENSE"
     },
-    "website": "https://archivetune.miuka.moe"
+    "website": "https://archivetune.miuka.moe",
+    "features": [
+      "Android Auto",
+      "Playlist import & export"
+    ]
   },
   {
     "id": "moekoe-music",
@@ -720,9 +764,10 @@
     },
     "website": "https://levyra.dpdns.org",
     "features": [
-      "Skins",
+      "Android Auto",
       "Custom layouts",
       "Playlist import & export",
+      "Skins",
       "Spotify-style layout"
     ],
     "featurePlatforms": {
@@ -736,6 +781,9 @@
         "Android"
       ],
       "Spotify-style layout": [
+        "Android"
+      ],
+      "Android Auto": [
         "Android"
       ]
     }
@@ -813,6 +861,15 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/anandnet/Harmony-Music/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto",
+      "Playlist import & export"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
     }
   },
   {
@@ -844,7 +901,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/kota-zo/Orpheon/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "limusic",
@@ -909,7 +969,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/SimoHypers/limusic-android/blob/master/LICENSE"
     },
-    "website": "https://limusic.app"
+    "website": "https://limusic.app",
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "convx",
@@ -949,6 +1012,7 @@
     },
     "website": "https://cosmictaser.de5.net",
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -1016,6 +1080,7 @@
     },
     "website": "https://justshivv.github.io/Opentune/",
     "features": [
+      "Android Auto",
       "Custom layouts"
     ],
     "featurePlatforms": {
@@ -1024,6 +1089,9 @@
         "Windows",
         "macOS",
         "Linux"
+      ],
+      "Android Auto": [
+        "Android"
       ]
     }
   },
@@ -1172,6 +1240,7 @@
     },
     "website": "https://melo.aarushsagar.com",
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -1207,6 +1276,7 @@
     },
     "website": "https://pixelmusic.me",
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -1242,6 +1312,7 @@
       "url": "https://github.com/fast4x/RiPlay/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Playlist import & export",
       "Skins"
     ],
@@ -1250,6 +1321,9 @@
         "Android"
       ],
       "Skins": [
+        "Android"
+      ],
+      "Android Auto": [
         "Android"
       ]
     }
@@ -1289,6 +1363,7 @@
     },
     "website": "https://revera.caruno.wtf/",
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -1393,7 +1468,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/ilianoKokoro/umihi-music/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "intertune",
@@ -1429,6 +1507,7 @@
     },
     "website": "https://intertune.app",
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -1472,9 +1551,15 @@
     },
     "website": "https://auroraplayer.lol",
     "features": [
+      "Android Auto",
       "Custom layouts",
       "Playlist import & export"
-    ]
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "ink-music",
@@ -1511,7 +1596,15 @@
       "name": "GPL-3.0",
       "url": "https://github.com/inkappdev/ink-music/blob/main/LICENSE"
     },
-    "website": "https://inkhome.app/music/"
+    "website": "https://inkhome.app/music/",
+    "features": [
+      "Android Auto"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "colosseum",
@@ -1697,7 +1790,10 @@
       "name": "GPL-3.0",
       "url": "https://github.com/devxrohan/SMusic/blob/main/LICENSE.txt"
     },
-    "website": "https://smusic-es5.pages.dev/"
+    "website": "https://smusic-es5.pages.dev/",
+    "features": [
+      "Android Auto"
+    ]
   },
   {
     "id": "dot-play",
@@ -1866,8 +1962,9 @@
     },
     "website": "https://vivimusic.mkmdevilmi.workers.dev/",
     "features": [
-      "Playlist import & export",
-      "Custom layouts"
+      "Android Auto",
+      "Custom layouts",
+      "Playlist import & export"
     ]
   },
   {
@@ -1997,6 +2094,7 @@
       "url": "https://github.com/heyjumanji/ViWaves/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -2028,6 +2126,7 @@
     },
     "website": "https://tarane.gettarane.workers.dev/",
     "features": [
+      "Android Auto",
       "Written in Rust"
     ]
   },
@@ -2066,6 +2165,7 @@
       "url": "https://github.com/rukamori/ArchiveTune"
     },
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -2100,6 +2200,7 @@
       "url": "https://github.com/MetrolistGroup/Metrolist"
     },
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -2138,6 +2239,7 @@
       "url": "https://github.com/vfsfitvnm/ViMusic"
     },
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -2238,6 +2340,7 @@
       "url": "https://github.com/rukamori/ArchiveTune"
     },
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -2410,6 +2513,7 @@
       "url": "https://github.com/Flow-Tube/Flow/blob/v3.0.5/License"
     },
     "features": [
+      "Android Auto",
       "Playlist import & export",
       "Skins"
     ]
@@ -2441,6 +2545,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/EchoMusicApp/Echo-Music/blob/v1.4.13/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto",
+      "Written in Rust"
+    ]
   }
 ]

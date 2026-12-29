@@ -218,6 +218,14 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     : directoryCategories;
 
   useEffect(() => {
+    const modeApps = apps.filter(a => a.categories.includes(bitchordForksCategory) === isForksPage);
+    const validCategories = new Set(
+      (isForksPage
+        ? [{ name: "All forks", icon: GitFork }, ...categories.slice(1).filter(c => modeApps.some(a => a.categories.includes(c.name)))]
+        : directoryCategories).map(item => item.name),
+    );
+    const validSources = new Set(modeApps.flatMap(app => app.sources));
+    const validFeatures = new Set(modeApps.flatMap(app => app.features ?? []));
     function readSaved() {
       try {
         const value = JSON.parse(localStorage.getItem("sleeve-index:saved") || "[]");
@@ -231,6 +239,24 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         setShowAll(value?.showAll === true);
       } catch { /* Keep the default view when storage is unavailable. */ }
     }
+    function readFiltersFromUrl() {
+      const params = new URL(location.href).searchParams;
+      const nextCategory = params.get("category");
+      const nextPlatform = params.get("platform");
+      const nextSource = params.get("source");
+      const nextQuery = params.get("q");
+      const nextSort = params.get("sort");
+      const nextFeatures = [...new Set(params.getAll("feature").filter(item => validFeatures.has(item)))];
+      if (nextCategory && validCategories.has(nextCategory)) setCategory(nextCategory);
+      if (nextPlatform && allPlatforms.includes(nextPlatform)) setPlatform(nextPlatform);
+      if (nextSource && validSources.has(nextSource)) setSource(nextSource);
+      if (nextQuery) setQuery(nextQuery);
+      if (nextSort && sortOptions.includes(nextSort)) setSort(nextSort);
+      if (nextFeatures.length) {
+        setFeatures(nextFeatures);
+        setShowFeatures(true);
+      }
+    }
     function readLink() { setDetail(new URL(location.href).searchParams.get("app") || ""); }
     function shortcuts(event: KeyboardEvent) {
       if (event.key === "/" && !event.ctrlKey && !event.metaKey && !document.querySelector("dialog[open]") &&
@@ -238,7 +264,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
         event.preventDefault(); directorySearch.current?.focus();
       }
     }
-    readSaved(); readLink(); readPreferences();
+    readSaved(); readLink(); readPreferences(); readFiltersFromUrl();
     function syncStorage(event: StorageEvent) {
       if (!event.key || event.key === preferenceKey) readPreferences();
       if (!event.key || event.key === "sleeve-index:saved") readSaved();
@@ -251,13 +277,33 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
       window.removeEventListener("popstate", readLink);
       window.removeEventListener("keydown", shortcuts);
     };
-  }, [apps]);
+  }, [apps, isForksPage]);
+
+  function syncUrl(patch: { category?: string; platform?: string; source?: string; features?: string[]; q?: string; sort?: string }) {
+    const url = new URL(location.href);
+    const setParam = (key: string, value: string | undefined) => {
+      if (value === undefined) return;
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    };
+    setParam("category", patch.category === defaultCategory ? "" : patch.category);
+    setParam("platform", patch.platform);
+    setParam("source", patch.source);
+    setParam("q", patch.q?.trim());
+    setParam("sort", patch.sort);
+    if (patch.features !== undefined) {
+      url.searchParams.delete("feature");
+      for (const feature of patch.features) url.searchParams.append("feature", feature);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  }
 
   function updatePreferences(nextSort: string, all: boolean) {
     if (all && !showAll) track({ kind: "showAll" });
     setSort(nextSort);
     setShowAll(all);
     setLimit(pageSize);
+    syncUrl({ sort: nextSort });
     try { localStorage.setItem(preferenceKey, JSON.stringify({ sort: nextSort, showAll: all })); }
     catch { /* Keep preferences for this visit. */ }
   }
@@ -287,11 +333,13 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   function clearFilters(keepQuery = false) {
     setCategory(defaultCategory); setPlatform(""); setSource(""); setFeatures([]); setLimit(pageSize);
     if (!keepQuery) setQuery("");
+    syncUrl({ category: defaultCategory, platform: "", source: "", features: [], ...(keepQuery ? {} : { q: "" }) });
   }
   function jump() { section.current?.scrollIntoView({ block: "start" }); }
   function updateSearch(value: string) {
     setQuery(value);
     setLimit(pageSize);
+    syncUrl({ q: value });
   }
   function navigate(onlySaved: boolean) {
     clearFilters(); setShowFeatures(false); setSavedOnly(onlySaved); jump();
@@ -302,7 +350,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
   const matchesText = matchQuery(query);
   const shelf = savedOnly ? pool.filter(app => saved.includes(app.id)) : pool;
   const candidates = category === defaultCategory ? shelf : shelf.filter(app => app.categories.includes(category));
-  const { matches, platformCounts, sourceCounts } = filterApps(candidates, platform, source, features, query);
+  const { matches, platformCounts, sourceCounts, featureCounts } = filterApps(candidates, platform, source, features, query);
   const filtered = sort ? matches : discover(matches);
   const term = normalize(query);
   const searching = !!term;
@@ -409,14 +457,14 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             <ArrowLeft size={16} aria-hidden="true" />All apps<span>{mainApps.length}</span>
           </Link>}
           {activeCategories.map(({ name, icon: Icon }) => <button type="button" key={name} aria-pressed={name === category}
-            onClick={() => { setCategory(name); setLimit(pageSize); }}><Icon size={16} />{name}</button>)}
+            onClick={() => { setCategory(name); setLimit(pageSize); syncUrl({ category: name }); }}><Icon size={16} />{name}</button>)}
           {!isForksPage && <Link href="/bitchord-forks#directory" className="category-link">
             <GitFork size={16} aria-hidden="true" />BitChord Forks<span>{forkApps.length}</span>
           </Link>}
         </div>
         <div className="filter-row"><div className="filters">
-          <SelectFilter label="All platforms" counts={platformCounts} value={platform} set={v => { setPlatform(v); setLimit(pageSize); }} options={allPlatforms} icon={<MonitorSmartphone size={16} />} />
-          <SelectFilter label="All sources" counts={sourceCounts} value={source} set={v => { setSource(v); setLimit(pageSize); }} options={sources} icon={<Layers size={16} />} />
+          <SelectFilter label="All platforms" counts={platformCounts} value={platform} set={v => { setPlatform(v); setLimit(pageSize); syncUrl({ platform: v }); }} options={allPlatforms} icon={<MonitorSmartphone size={16} />} />
+          <SelectFilter label="All sources" counts={sourceCounts} value={source} set={v => { setSource(v); setLimit(pageSize); syncUrl({ source: v }); }} options={sources} icon={<Layers size={16} />} />
           <button className="select-control feature-toggle" aria-expanded={showFeatures} aria-controls="feature-options"
             onClick={() => setShowFeatures(!showFeatures)}>
             <SlidersHorizontal size={15}/>Features{features.length > 0 && " (" + features.length + ")"}<ChevronDown size={14}/>
@@ -439,10 +487,13 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
           <div role="group" aria-label="Required features">
             {featureOptions.map(feature => {
               const selected = features.includes(feature);
-              return <button key={feature} aria-pressed={selected} onClick={() => {
-                setFeatures(selected ? features.filter(item => item !== feature) : [...features, feature]);
+              const count = featureCounts.get(feature) ?? 0;
+              return <button key={feature} aria-pressed={selected} className={!selected && count === 0 ? "is-empty" : undefined} onClick={() => {
+                const next = selected ? features.filter(item => item !== feature) : [...features, feature];
+                setFeatures(next);
                 setLimit(pageSize);
-              }}>{selected ? <Check size={15}/> : <Plus size={15}/>}{feature}</button>;
+                syncUrl({ features: next });
+              }}>{selected ? <Check size={15}/> : <Plus size={15}/>}{feature}<span className="feature-count">({count})</span></button>;
             })}
           </div>
           <p>Matches every selected feature on the same platform. Only documented features are tagged.</p>
