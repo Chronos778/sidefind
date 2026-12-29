@@ -20,8 +20,8 @@
 | BitChord forks | [Auris](https://sidefind-music.vercel.app/bitchord-forks?app=auris) or [ReChord](https://sidefind-music.vercel.app/bitchord-forks?app=rechord) |
 
 - **Filter by device and source.** Narrow down by platform, music source, and category — with a dedicated [BitChord Forks](https://sidefind-music.vercel.app/bitchord-forks) page keeping community BitChord derivatives separate from the main directory.
-- **See matches before switching.** Each platform and source shows its result count with your other filters, search and saved selection applied. The total beside the sort menu counts each app once.
-- **Combine features.** Choose any mix of skins, custom layouts, song ratings, playlist import and export, Spotify-style layouts and Rust. All selected features and the music source must work together on one platform. Open an app for platform restrictions. See the [feature checks](FEATURES.md) for examples and sources. Untagged apps may also support these features.
+- **See matches before switching.** Each platform, source, and feature chip shows its result count with your other filters, search and saved selection applied. The total beside the sort menu counts each app once.
+- **Combine features.** Choose any mix of skins, custom layouts, song ratings, playlist import and export, Spotify-style layouts, Rust, Android Auto and Apple CarPlay. All selected features and the music source must work together on one platform. Open an app for platform restrictions. See the [feature checks](FEATURES.md) for examples and sources. Untagged apps may also support these features.
 - **Browse at your own pace.** Start with 18 matches and load 18 more at a time. Choose **Show all** to see every match or **Show 18** to return to batches. This browser remembers your preferred view and sort order.
 - **Discover** mixes streaming, personal library and self-hosted players. It cycles through the most starred, newest additions and most recent releases in each group, skipping apps already shown. Exact app names come first when searching. You can also sort by **GitHub stars**, **Last release**, **Newly added**, or **Name (A–Z / Z–A)**.
 - **Go straight to the code.** Select the GitHub star count or **Source** on a card to open the repository in a new tab.
@@ -33,7 +33,7 @@
 Browse all **127 open-source apps** directly on GitHub in **[CATALOG.md](CATALOG.md)** (generated from `catalog/*.json` and `catalog/github-stars.json`):
 
 - **Streaming clients:** 70 apps (`catalog/streaming.json`)
-- **Personal library:** 27 apps (`catalog/library.json`)
+- **Personal library:** 26 apps (`catalog/library.json`)
 - **Self-hosted:** 20 apps (`catalog/selfhosted.json`)
 - **BitChord Forks:** 11 apps (`catalog/bitchord-forks.json`)
 

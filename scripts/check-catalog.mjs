@@ -5,7 +5,7 @@ const root = new URL("../", import.meta.url);
 const files = ["library", "selfhosted", "streaming", "bitchord-forks"];
 const categories = new Set(["Streaming clients", "Personal library", "Self-hosted", "Multi-source", "Tried & Tested", "BitChord Forks"]);
 const platforms = new Set(["Android", "iOS", "Windows", "macOS", "Linux", "Web"]);
-const features = new Set(["Custom layouts", "Playlist import & export", "Skins", "Song ratings", "Spotify-style layout", "Written in Rust"]);
+const features = new Set(["Android Auto", "Apple CarPlay", "Custom layouts", "Playlist import & export", "Skins", "Song ratings", "Spotify-style layout", "Written in Rust"]);
 const catalog = new Map();
 const acceptedLicenses = new Set([
   "AGPL-3.0", "Apache-2.0", "BSD-2-Clause", "BSD-4-Clause", "CC0-1.0",

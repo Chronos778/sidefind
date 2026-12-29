@@ -52,12 +52,24 @@ export function filterApps(apps: Listing[], platform: string, source: string, fe
   const matches: Listing[] = [];
   const platformCounts = new Map<string, number>();
   const sourceCounts = new Map<string, number>();
+  const featureCounts = new Map<string, number>();
   const count = (counts: Map<string, number>, key: string) => counts.set(key, (counts.get(key) ?? 0) + 1);
 
   for (const app of apps) {
-    const eligible = withFeatures(app, features).filter(matchesText);
+    const textVariants = variants(app).filter(matchesText);
+    if (!textVariants.length) continue;
+    const eligible = textVariants.filter(v => features.every(f => v.features?.includes(f)));
     if (!eligible.length) continue;
-    if (supports(eligible, platform, source)) matches.push(app);
+    if (supports(eligible, platform, source)) {
+      matches.push(app);
+      const matchingFeatures = new Set<string>();
+      for (const variant of eligible) {
+        if ((!platform || variant.platforms.includes(platform)) && (!source || variant.sources.includes(source))) {
+          for (const feature of variant.features ?? []) matchingFeatures.add(feature);
+        }
+      }
+      for (const feature of matchingFeatures) count(featureCounts, feature);
+    }
     for (const key of ["", ...app.platforms]) {
       if (supports(eligible, key, source)) count(platformCounts, key);
     }
@@ -65,5 +77,5 @@ export function filterApps(apps: Listing[], platform: string, source: string, fe
       if (supports(eligible, platform, key)) count(sourceCounts, key);
     }
   }
-  return { matches, platformCounts, sourceCounts };
+  return { matches, platformCounts, sourceCounts, featureCounts };
 }

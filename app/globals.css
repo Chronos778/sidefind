@@ -448,6 +448,8 @@ dialog::backdrop{background:#181a16a8}.dismiss{position:sticky;float:right;right
 .feature-options button { border: 1px solid #c8c9bb; background: var(--paper); border-radius: 6px; padding: .45rem .7rem; font-size: .88rem; font-weight: 600 }
 .feature-options button:hover { border-color: var(--ink) }
 .feature-options button[aria-pressed=true] { color: #fff9e8; border-color: #21362a; background: #21362a }
+.feature-options button.is-empty { color: var(--muted); opacity: .72 }
+.feature-options .feature-count { font-size: .8em; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums }
 .feature-options p { margin-top: .7rem; color: var(--muted); font-size: .82rem }
 .load { justify-content: center; gap: .7rem }
 @media (max-width: 1110px) {

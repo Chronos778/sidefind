@@ -31,7 +31,11 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/rezapranata089-bit/Zenith/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Android Auto",
+      "Written in Rust"
+    ]
   },
   {
     "id": "dial",
@@ -74,6 +78,7 @@
       "url": "https://github.com/shteeeb/Dial/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -114,6 +119,7 @@
     },
     "website": "https://auris.shehriyar.ink",
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -153,6 +159,7 @@
       "url": "https://github.com/dabestakoh/ReChord/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Skins"
     ]
   },
@@ -197,6 +204,14 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/impin2rex/Laya/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
     }
   },
   {
@@ -271,7 +286,11 @@
       "name": "GPL-3.0",
       "url": "https://github.com/KiritoAPT2/KuroMusic/blob/main/LICENSE"
     },
-    "website": "https://kiritoapt2.github.io/KuroMusic-Web/"
+    "website": "https://kiritoapt2.github.io/KuroMusic-Web/",
+    "features": [
+      "Android Auto",
+      "Skins"
+    ]
   },
   {
     "id": "tunetable",
@@ -307,6 +326,7 @@
     },
     "website": "https://darkvoidz.github.io/TuneTable/",
     "features": [
+      "Android Auto",
       "Custom layouts"
     ]
   },
@@ -344,7 +364,10 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/flyingsquirrel0419/BitChord/blob/main/LICENSE"
-    }
+    },
+    "features": [
+      "Written in Rust"
+    ]
   },
   {
     "id": "music-paglu",
@@ -383,6 +406,22 @@
     "license": {
       "name": "GPL-3.0",
       "url": "https://github.com/sudhanshu632008-hash/MusicpagluNew/blob/main/LICENSE"
+    },
+    "features": [
+      "Android Auto",
+      "Custom layouts",
+      "Skins"
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ],
+      "Custom layouts": [
+        "Android"
+      ],
+      "Skins": [
+        "Android"
+      ]
     }
   },
   {

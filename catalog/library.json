@@ -47,9 +47,15 @@
       "url": "https://github.com/mornyeapp/Mornye/blob/main/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Playlist import & export",
       "Written in Rust"
-    ]
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "vlc",
@@ -92,8 +98,9 @@
       "url": "https://github.com/videolan/vlc/blob/master/COPYING"
     },
     "features": [
-      "Skins",
-      "Playlist import & export"
+      "Android Auto",
+      "Playlist import & export",
+      "Skins"
     ],
     "featurePlatforms": {
       "Skins": [
@@ -104,6 +111,9 @@
         "Windows",
         "macOS",
         "Linux"
+      ],
+      "Android Auto": [
+        "Android"
       ]
     }
   },
@@ -369,6 +379,7 @@
     },
     "website": "https://retromusic.app",
     "features": [
+      "Android Auto",
       "Playlist import & export"
     ]
   },
@@ -602,8 +613,14 @@
     },
     "website": "https://latentjam.com",
     "features": [
+      "Android Auto",
       "Playlist import & export"
-    ]
+    ],
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    }
   },
   {
     "id": "vespertine",
@@ -941,9 +958,15 @@
       "url": "https://github.com/dupitydumb/Audion/blob/v1.6.5-6/LICENSE"
     },
     "features": [
+      "Android Auto",
       "Skins",
       "Written in Rust"
     ],
-    "costNote": "Optional Pro plan for unlimited cloud sync"
+    "costNote": "Optional Pro plan for unlimited cloud sync",
+    "featurePlatforms": {
+      "Android Auto": [
+        "Android"
+      ]
+    }
   }
 ]

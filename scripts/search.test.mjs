@@ -97,17 +97,43 @@ test("unfiltered counts deduplicate apps and keep the supplied shelf and feature
 test("each option predicts the matches after switching just that filter", () => {
   const platforms = new Set(["", ...apps.flatMap(app => app.platforms)]);
   const sources = new Set(["", ...apps.flatMap(app => app.sources)]);
+  const allFeatures = new Set(apps.flatMap(app => app.features ?? []));
   for (const [platform, source, features, query] of [
     ["Windows", "Local files", ["Song ratings"], ""],
     ["Android", "YouTube Music", ["Skins"], "music"],
     ["", "Jellyfin", [], ""],
   ]) {
-    const { platformCounts, sourceCounts } = filterApps(apps, platform, source, features, query);
+    const { matches, platformCounts, sourceCounts, featureCounts } = filterApps(apps, platform, source, features, query);
     for (const option of platforms) {
       assert.equal(platformCounts.get(option) ?? 0, filterApps(apps, option, source, features, query).matches.length, option);
     }
     for (const option of sources) {
       assert.equal(sourceCounts.get(option) ?? 0, filterApps(apps, platform, option, features, query).matches.length, option);
     }
+    for (const option of allFeatures) {
+      const next = features.includes(option) ? features : [...features, option];
+      assert.equal(featureCounts.get(option) ?? 0, filterApps(apps, platform, source, next, query).matches.length, option);
+      if (features.includes(option)) assert.equal(featureCounts.get(option) ?? 0, matches.length, option);
+    }
   }
+});
+
+test("feature counts respect per-platform feature restrictions", () => {
+  const levyra = apps.find(app => app.id === "levyra");
+  assert.ok(levyra);
+  const win = filterApps([levyra], "Windows", "", []);
+  assert.equal(win.featureCounts.get("Spotify-style layout") ?? 0, 0);
+  const android = filterApps([levyra], "Android", "", []);
+  assert.equal(android.featureCounts.get("Spotify-style layout"), 1);
+});
+
+test("Android Auto and Apple CarPlay stay scoped to Android and iOS", () => {
+  const finamp = apps.find(app => app.id === "finamp");
+  assert.ok(finamp);
+  assert(compatible(finamp, "Android", "", ["Android Auto"]));
+  assert(!compatible(finamp, "iOS", "", ["Android Auto"]));
+  assert(compatible(finamp, "iOS", "", ["Apple CarPlay"]));
+  assert(!compatible(finamp, "Android", "", ["Apple CarPlay"]));
+  assert(!compatible(finamp, "", "", ["Android Auto", "Apple CarPlay"]));
+  assert(!compatible(finamp, "Windows", "", ["Android Auto"]));
 });
