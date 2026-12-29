@@ -1002,15 +1002,6 @@
         "date": "2026-12-23"
       }
     },
-    "vexon-music": {
-      "repo": "saha-likhon/VEXON-MUSIC",
-      "stars": 3,
-      "pushedAt": "2026-12-25",
-      "lastRelease": {
-        "tag": "v3.0.4",
-        "date": "2026-12-24"
-      }
-    },
     "vibra": {
       "repo": "progettarsi/vibra-music",
       "stars": 22,

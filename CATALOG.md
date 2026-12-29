@@ -1,13 +1,13 @@
 # Sidefind Catalog
 
-All **128 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
+All **127 open-source music players** currently listed on [Sidefind](https://sidefind-music.vercel.app/).
 
 GitHub stars and release metadata last synced: **2026-12-27**.
 
 ## Jump to a section
 
 - [Streaming clients](#streaming-clients) (70)
-- [Personal library](#personal-library) (27)
+- [Personal library](#personal-library) (26)
 - [Self-hosted](#self-hosted) (20)
 - [BitChord Forks](#bitchord-forks) (11)
 
@@ -114,7 +114,6 @@ GitHub stars and release metadata last synced: **2026-12-27**.
 | [Arbital Star](https://sidefind-music.vercel.app/?app=arbital-star) | 16 | Android | Local files | [GPL-3.0](https://github.com/SniperOfTDM/ArbitalStar/blob/main/LICENSE) | 2026-12-21 (`v1.5.5`) | [Repo](https://github.com/SniperOfTDM/ArbitalStar) |
 | [Folkbox](https://sidefind-music.vercel.app/?app=folkbox) *(fork of Rockbox)* | 4 | Android | Local files | [GPL-2.0-or-later](https://github.com/greenjon/folkbox/blob/main/LICENSE) | 2026-12-23 (`v1.14.0`) | [Repo](https://github.com/greenjon/folkbox) · [Site](https://folkbox.greenjon.com/) |
 | [amp](https://sidefind-music.vercel.app/?app=amp) | 3 | iOS | Local files, Internet radio | [GPL-3.0](https://github.com/SRJW/amp/blob/without-animated-art/LICENSE) | 2026-12-27 (`v1.1.431`) | [Repo](https://github.com/SRJW/amp) |
-| [VEXON MUSIC](https://sidefind-music.vercel.app/?app=vexon-music) | 3 | Android | Local files | [Apache-2.0](https://github.com/saha-likhon/VEXON-MUSIC/blob/main/LICENSE) | 2026-12-24 (`v3.0.4`) | [Repo](https://github.com/saha-likhon/VEXON-MUSIC) · [Site](https://vexonmusic.asf.run/) |
 | [Wave Player](https://sidefind-music.vercel.app/?app=wave-player) | 1 | Windows, macOS, Linux | Local files | [MIT](https://github.com/iqhater/wave-player/blob/main/LICENSE) | 2026-11-05 (`v0.1.0-alpha.18`) | [Repo](https://github.com/iqhater/wave-player) |
 | [Amberol](https://sidefind-music.vercel.app/?app=amberol) | — | Linux | Local files | [GPL-3.0-or-later](https://gitlab.gnome.org/World/amberol/-/blob/main/LICENSES/GPL-3.0-or-later.txt) | 2026-04-05 | [Site](https://apps.gnome.org/Amberol/) · [Source](https://gitlab.gnome.org/World/amberol) |
 
