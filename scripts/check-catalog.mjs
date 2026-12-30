@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const files = ["library", "selfhosted", "streaming", "bitchord-forks"];
@@ -7,6 +7,8 @@ const categories = new Set(["Streaming clients", "Personal library", "Self-hoste
 const platforms = new Set(["Android", "iOS", "Windows", "macOS", "Linux", "Web"]);
 const features = new Set(["Android Auto", "Apple CarPlay", "Custom layouts", "Playlist import & export", "Skins", "Song ratings", "Spotify-style layout", "Written in Rust"]);
 const catalog = new Map();
+const sourceNames = new Map();
+const usedMedia = new Set();
 const acceptedLicenses = new Set([
   "AGPL-3.0", "Apache-2.0", "BSD-2-Clause", "BSD-4-Clause", "CC0-1.0",
   "GPL-2.0", "GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0", "GPL-3.0-only",
@@ -51,6 +53,12 @@ for (const file of files) {
       for (const value of values) {
         checkText(value, label);
         if (allowed) assert(allowed.has(value), `${label}: ${value}`);
+        if (field === "sources") {
+          const lower = value.toLowerCase();
+          const canonical = sourceNames.get(lower);
+          assert(!canonical || canonical === value, `Inconsistent source casing in ${label}: "${value}" vs "${canonical}"`);
+          sourceNames.set(lower, value);
+        }
       }
     }
     if (app.features !== undefined) {
@@ -94,6 +102,7 @@ for (const file of files) {
     const image = readFileSync(new URL(`public${app.image}`, root));
     assert.equal(image.toString("ascii", 0, 4), "RIFF", app.image);
     assert.equal(image.toString("ascii", 8, 12), "WEBP", app.image);
+    usedMedia.add(app.image.slice("/media/".length));
     screenshots++;
   }
 }
@@ -104,4 +113,8 @@ assert(mornye.categories.includes("Personal library") && mornye.categories.inclu
 assert(mornye.sources.includes("Local files") && mornye.sources.includes("Subsonic"));
 const bitchordForks = JSON.parse(readFileSync(new URL("catalog/bitchord-forks.json", root), "utf8").replace(/^\uFEFF/, ""));
 for (const fork of bitchordForks) assert(fork.categories.includes("BitChord Forks"), `Missing BitChord Forks category on ${fork.id}`);
+const mediaFiles = readdirSync(new URL("public/media/", root));
+for (const file of mediaFiles) {
+  assert(usedMedia.has(file), `Unused media file: public/media/${file}`);
+}
 console.log(`Verified ${catalog.size} catalog entries and ${screenshots} credited screenshots.`);
