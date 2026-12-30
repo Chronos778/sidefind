@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/api/"],
+      // /admin stays crawlable: its noindex header only works if crawlers can read it.
+      disallow: "/api/",
     },
     sitemap: "https://sidefind-music.vercel.app/sitemap.xml",
   };
