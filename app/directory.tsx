@@ -82,11 +82,16 @@ function RecordMark() {
 function Art({ app, color, detail = false }: { app: Listing; color: string; detail?: boolean }) {
   function setOrientation(img: HTMLImageElement | null) {
     if (img?.naturalWidth) img.classList.toggle("portrait", img.naturalHeight > img.naturalWidth);
+    else if (img?.complete) loadLocalCopy(img);
+  }
+  // The CDN can lag behind a new listing or be blocked, so fall back to this site's own file.
+  function loadLocalCopy(img: HTMLImageElement) {
+    if (app.image && img.src !== location.origin + app.image) img.src = app.image;
   }
   return <div className={`artwork ${color} ${detail ? "full-art" : ""}`}>
     {app.image
-      ? <img className="app-shot" src={app.image} alt={detail ? `${app.name} app screenshot` : ""} loading={detail ? "eager" : "lazy"} decoding="async"
-          ref={setOrientation} onLoad={e => setOrientation(e.currentTarget)} />
+      ? <img className="app-shot" src={process.env.PICTURE_CDN + app.image} alt={detail ? `${app.name} app screenshot` : ""} loading={detail ? "eager" : "lazy"} decoding="async"
+          ref={setOrientation} onLoad={e => setOrientation(e.currentTarget)} onError={e => loadLocalCopy(e.currentTarget)} />
       : <div className="type-art" aria-hidden="true"><span>{app.name}</span><Disc3 size={100} /></div>}
   </div>;
 }
@@ -414,16 +419,16 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     <a className="skip" href="#directory">Skip to directory</a>
     <Analytics />
     <header className="topbar"><div className="wrap nav-inner">
-      <Link href="/" className="wordmark" aria-label="Sidefind home" onClick={goHome}><RecordMark />Sidefind</Link>
+      <Link prefetch={false} href="/" className="wordmark" aria-label="Sidefind home" onClick={goHome}><RecordMark />Sidefind</Link>
       <nav aria-label="Main navigation" className={isForksPage ? "forks-nav" : undefined}>
         {isForksPage
-          ? <Link href="/" className="nav-link">Directory</Link>
+          ? <Link prefetch={false} href="/" className="nav-link">Directory</Link>
           : <button className={`nav-link ${!savedOnly ? "current" : ""}`} onClick={() => navigate(false)}>Directory</button>}
         {isForksPage
           ? <button className={`nav-link ${!savedOnly ? "current" : ""}`} onClick={() => navigate(false)}>
               BitChord Forks<span>{forkApps.length}</span>
             </button>
-          : <Link href="/bitchord-forks" className="nav-link">
+          : <Link prefetch={false} href="/bitchord-forks" className="nav-link">
               BitChord Forks<span>{forkApps.length}</span>
             </Link>}
         <button className={`nav-link saved-nav ${savedOnly ? "current" : ""}`} onClick={() => navigate(true)}>
@@ -464,12 +469,12 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
       </div>
       <section aria-label="Directory results">
         <div className="category-bar" aria-label="Categories">
-          {isForksPage && <Link href="/#directory" className="category-link">
+          {isForksPage && <Link prefetch={false} href="/#directory" className="category-link">
             <ArrowLeft size={16} aria-hidden="true" />All apps<span>{mainApps.length}</span>
           </Link>}
           {activeCategories.map(({ name, icon: Icon }) => <button type="button" key={name} aria-pressed={name === category}
             onClick={() => { setCategory(name); setLimit(pageSize); syncUrl({ category: name }); }}><Icon size={16} />{name}</button>)}
-          {!isForksPage && <Link href="/bitchord-forks#directory" className="category-link">
+          {!isForksPage && <Link prefetch={false} href="/bitchord-forks#directory" className="category-link">
             <GitFork size={16} aria-hidden="true" />BitChord Forks<span>{forkApps.length}</span>
           </Link>}
         </div>
@@ -554,7 +559,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
             : otherMatches.length ? `Found ${otherMatches.length} matching ${otherMatches.length === 1 ? "app" : "apps"} in ${otherLabel}.`
             : "Try another search, platform, or source."}</p>
           <div className="empty-actions">
-            {otherMatches.length > 0 && <Link className="dark-btn"
+            {otherMatches.length > 0 && <Link prefetch={false} className="dark-btn"
               href={otherPath + (otherMatches.length === 1 ? "?app=" + otherMatches[0].id : "#directory")}>
               {otherMatches.length === 1 ? "View " + otherMatches[0].name : "Browse " + otherLabel}
             </Link>}
@@ -583,9 +588,9 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
     </main>
     <footer>
       <div className="wrap">
-        <Link href="/" className="wordmark" onClick={goHome}><RecordMark/>Sidefind</Link>
+        <Link prefetch={false} href="/" className="wordmark" onClick={goHome}><RecordMark/>Sidefind</Link>
         <div className="footer-actions">
-          <Link href={isForksPage ? "/" : "/bitchord-forks"}>{isForksPage ? "Main directory" : "BitChord Forks"}</Link>
+          <Link prefetch={false} href={isForksPage ? "/" : "/bitchord-forks"}>{isForksPage ? "Main directory" : "BitChord Forks"}</Link>
           <a href="https://github.com/SC136/sidefind" target="_blank" rel="noreferrer">GitHub repository <ExternalLink size={14} aria-hidden="true" /></a>
           <button onClick={() => setSuggest(true)}>Suggest an app <Plus size={15} aria-hidden="true" /></button>
         </div>
@@ -639,7 +644,7 @@ export default function Directory({ apps, mode = "directory" }: { apps: Listing[
               GitHub repository
             </a>}
             {active.sourceUrl && <a href={active.sourceUrl} onClick={() => track({ kind: "repo", id: active.id })} className="outline-btn" target="_blank" rel="noreferrer">Source code</a>}
-            {active.id === "bitchord" && !isForksPage && <Link href="/bitchord-forks" className="outline-btn" onClick={() => setDetail("")}><GitFork size={16} aria-hidden="true" />Browse {forkApps.length} forks</Link>}
+            {active.id === "bitchord" && !isForksPage && <Link prefetch={false} href="/bitchord-forks" className="outline-btn" onClick={() => setDetail("")}><GitFork size={16} aria-hidden="true" />Browse {forkApps.length} forks</Link>}
             <button className="outline-btn" aria-pressed={saved.includes(active.id)} onClick={() => toggleSave(active.id)}><Bookmark size={16}/>{saved.includes(active.id) ? "Saved" : "Save app"}</button></div>
           <div className="checked">Added {formatDate(addedDate(active))}
             {addedDate(active) !== active.checked && <> · Last checked {formatDate(active.checked)}</>}
