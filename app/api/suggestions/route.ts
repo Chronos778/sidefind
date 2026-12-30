@@ -1,32 +1,49 @@
+import { createBurstLimiter, readJsonBody, sameOrigin } from "../../../lib/request";
 import { saveSuggestion } from "../../../lib/suggestions";
 
 export const runtime = "nodejs";
+const throttled = createBurstLimiter(10);
+const json = (body: Record<string, unknown>, status: number) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request: Request) {
-  if (!request.headers.get("content-type")?.includes("application/json")) {
-    return Response.json({ error: "Send the form as JSON." }, { status: 415 });
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return json({ error: "Send the form as JSON." }, 415);
   }
-  const payload = await request.json().catch(() => null) as Record<string, unknown> | null;
+  if (!sameOrigin(request)) {
+    return json({ error: "Submit suggestions from the Sidefind website." }, 403);
+  }
+  if (throttled(request)) {
+    return json({ error: "Too many suggestions. Try again in a minute." }, 429);
+  }
+  const body = await readJsonBody(request, 8192);
+  if ("status" in body) {
+    return json(
+      { error: body.status === 413 ? "Suggestion is too large." : "Check the app name, website and note." },
+      body.status,
+    );
+  }
+  const payload = body.data;
   const name = typeof payload?.name === "string" ? payload.name.trim() : "";
   const note = typeof payload?.note === "string" ? payload.note.trim() : "";
   const address = typeof payload?.url === "string" ? payload.url.trim() : "";
   if (!name || name.length > 100 || note.length > 600 || !address || address.length > 2048) {
-    return Response.json({ error: "Check the app name, website and note." }, { status: 400 });
+    return json({ error: "Check the app name, website and note." }, 400);
   }
   let url: URL;
   try {
     url = new URL(address);
     if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) throw new Error();
   } catch {
-    return Response.json({ error: "Enter a complete http or https website address." }, { status: 400 });
+    return json({ error: "Enter a complete http or https website address." }, 400);
   }
   url.hash = "";
   try {
     await saveSuggestion({
       name, url: url.href, note, submittedAt: new Date().toISOString(),
     });
-    return Response.json({ received: true }, { status: 200 });
+    return json({ received: true }, 200);
   } catch {
-    return Response.json({ error: "Your suggestion could not be saved. Try again." }, { status: 503 });
+    return json({ error: "Your suggestion could not be saved. Try again." }, 503);
   }
 }
